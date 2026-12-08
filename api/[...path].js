@@ -129,6 +129,12 @@ module.exports = async function handler(req, res) {
         createdAt: new Date().toISOString()
       };
       db.activities.unshift(activity);
+      if (session) {
+        const user = db.users.find((u) => u.id === session.id);
+        if (user) {
+          user.greenScore = (user.greenScore || 0) + 15;
+        }
+      }
       db.notifications.unshift({
         id: `notif-${crypto.randomUUID().slice(0, 8)}`,
         title: `GreenScore +${points} Poin`,
@@ -168,6 +174,12 @@ module.exports = async function handler(req, res) {
         createdAt: new Date().toISOString()
       };
       db.activities.unshift(activity);
+      if (session) {
+        const user = db.users.find((u) => u.id === session.id);
+        if (user) {
+          user.greenScore = (user.greenScore || 0) + 15;
+        }
+      }
       db.notifications.unshift({
         id: `notif-${crypto.randomUUID().slice(0, 8)}`,
         title: 'Pesanan Marketplace Dibuat',
