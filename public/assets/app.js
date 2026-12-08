@@ -724,19 +724,22 @@
   });
 
   function syncUserProfileInIframe() {
-    if (!currentUser) return;
     try {
       const doc = frame.contentDocument;
       if (!doc || !doc.body) return;
+      const displayName = currentUser ? currentUser.name : 'Tamu GreenLoop';
+      const firstName = currentUser ? currentUser.name.split(' ')[0] : 'Tamu';
+      const displaySub = currentUser ? `${currentUser.email} • GreenLoop Member` : 'Silakan Masuk / Daftar untuk menyimpan progres';
+
       doc.querySelectorAll('h1, h2, h3, p, span').forEach((el) => {
         if (el.children.length > 0) return;
         const txt = el.textContent || '';
         if (/yohana rosilawati/i.test(txt)) {
-          el.textContent = currentUser.name;
+          el.textContent = displayName;
         } else if (/yohana@teknokrat\.ac\.id/i.test(txt)) {
-          el.textContent = `${currentUser.email} • GreenLoop Member`;
+          el.textContent = displaySub;
         } else if (/yohana/i.test(txt)) {
-          el.textContent = txt.replace(/yohana/gi, currentUser.name.split(' ')[0]);
+          el.textContent = txt.replace(/yohana/gi, firstName);
         }
       });
     } catch {
