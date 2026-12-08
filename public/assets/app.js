@@ -71,7 +71,47 @@
   frame.addEventListener('load', () => {
     loadingEl.classList.add('hidden');
     syncFrameTheme();
+    wireIframeNavigation();
   });
+
+  function wireIframeNavigation() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      doc.body.addEventListener('click', (e) => {
+        const target = e.target.closest('a, button');
+        if (!target) return;
+        const text = (target.textContent || '').trim().toLowerCase();
+        const map = {
+          'ringkasan': 'greenloop_ai_smart_city_waste_dashboard_web',
+          'smart city': 'greenloop_ai_smart_city_waste_dashboard_web',
+          'greenscore': currentMode === 'apk' ? 'greenloop_ai_greenscore_apk' : 'greenloop_ai_greenscore_web',
+          'waste marketplace': currentMode === 'apk' ? 'greenloop_ai_waste_marketplace_apk' : 'greenloop_ai_waste_marketplace_web',
+          'marketplace': currentMode === 'apk' ? 'greenloop_ai_waste_marketplace_apk' : 'greenloop_ai_waste_marketplace_web',
+          'ai waste-to-wealth': currentMode === 'apk' ? 'greenloop_ai_ai_waste_to_wealth_apk' : 'greenloop_ai_ai_waste_to_wealth_web',
+          'waste to wealth': currentMode === 'apk' ? 'greenloop_ai_ai_waste_to_wealth_apk' : 'greenloop_ai_ai_waste_to_wealth_web',
+          'ai eco-learning': 'greenloop_ai_ai_eco_learning_apk',
+          'eco learning': 'greenloop_ai_ai_eco_learning_apk',
+          'beranda': 'greenloop_ai_beranda_apk',
+          'scan': 'greenloop_ai_scan_kamera_apk',
+          'aktivitas': 'greenloop_ai_aktivitas_apk',
+          'notifikasi': 'greenloop_ai_notifikasi_apk',
+          'akun': 'greenloop_ai_akun_apk',
+          'detail artikel': 'greenloop_ai_detail_artikel_web'
+        };
+        for (const [key, screenId] of Object.entries(map)) {
+          if (text.includes(key)) {
+            e.preventDefault();
+            if (screenId.endsWith('_apk') && currentMode !== 'apk') currentMode = 'apk';
+            loadScreen(screenId);
+            return;
+          }
+        }
+      });
+    } catch {
+      // Ignore cross-origin if any
+    }
+  }
 
   function syncFrameTheme() {
     const isDark = document.documentElement.classList.contains('dark');
