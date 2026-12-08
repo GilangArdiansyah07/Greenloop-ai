@@ -431,7 +431,7 @@
           fetch('/api/auth/logout', { method: 'POST' }).then(() => refreshSession());
           return;
         }
-        if (text === 'masuk' || text === 'login') {
+        if (text === 'masuk' || text === 'login' || text.includes('masuk / daftar')) {
           e.preventDefault();
           openAuthModal();
           return;
@@ -747,7 +747,7 @@
       const firstName = currentUser ? currentUser.name.split(' ')[0] : 'Tamu';
       const displaySub = currentUser ? `${currentUser.email} • GreenLoop Member` : 'Silakan Masuk / Daftar untuk menyimpan progres';
 
-      doc.querySelectorAll('h1, h2, h3, p, span').forEach((el) => {
+      doc.querySelectorAll('h1, h2, h3, p, span, button').forEach((el) => {
         if (el.children.length > 0) return;
         const txt = el.textContent || '';
         if (/yohana rosilawati/i.test(txt)) {
@@ -756,6 +756,10 @@
           el.textContent = displaySub;
         } else if (/yohana/i.test(txt)) {
           el.textContent = txt.replace(/yohana/gi, firstName);
+        } else if (!currentUser && /keluar akun/i.test(txt)) {
+          el.textContent = 'Masuk / Daftar Akun';
+          el.classList.remove('text-red-600', 'bg-red-50');
+          el.classList.add('bg-[#00450D]', 'text-white');
         }
       });
     } catch {
