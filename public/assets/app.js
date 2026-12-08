@@ -72,7 +72,52 @@
     loadingEl.classList.add('hidden');
     syncFrameTheme();
     wireIframeNavigation();
+    fixBrokenImages();
+    if (currentScreen === 'greenloop_ai_scan_kamera_apk') {
+      initCameraScanner();
+    }
   });
+
+  function fixBrokenImages() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+        });
+        if (img.complete && img.naturalWidth === 0) {
+          img.style.display = 'none';
+        }
+      });
+    } catch {
+      // Ignore
+    }
+  }
+
+  async function initCameraScanner() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      const targetImg = doc.querySelector('img');
+      if (!targetImg || !targetImg.parentElement) return;
+
+      const video = doc.createElement('video');
+      video.setAttribute('autoplay', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('muted', '');
+      video.className = 'w-full h-full object-cover rounded-xl';
+      targetImg.replaceWith(video);
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } },
+        audio: false
+      });
+      video.srcObject = stream;
+    } catch {
+      // Kamera tidak diizinkan atau tidak tersedia
+    }
+  }
 
   function wireIframeNavigation() {
     try {
