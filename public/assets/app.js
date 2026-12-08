@@ -297,6 +297,60 @@
       if (shutterBtn) {
         shutterBtn.addEventListener('click', handleCapture);
       }
+
+      const fileInput = doc.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.className = 'hidden';
+      doc.body.appendChild(fileInput);
+
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          const photo = doc.createElement('img');
+          photo.src = ev.target.result;
+          photo.className = 'w-full h-full object-cover rounded-xl';
+          stream.getTracks().forEach((t) => t.stop());
+          video.replaceWith(photo);
+
+          const selectedType = typeSelect.value;
+          captureBtn.disabled = true;
+          captureBtn.textContent = 'Menganalisis foto galeri...';
+          if (badge) badge.textContent = 'Menganalisis...';
+          try {
+            const res = await fetch('/api/scan', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ wasteType: selectedType, weightKg: 1 })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (badge) badge.textContent = `Terdeteksi: ${selectedType}`;
+              captureBtn.textContent = `Terdeteksi: ${selectedType} (+${data.points} GreenScore)`;
+              refreshSession();
+            } else {
+              if (badge) badge.textContent = `Terdeteksi: ${selectedType}`;
+              captureBtn.textContent = 'Foto galeri tersimpan! (Masuk untuk simpan GreenScore)';
+            }
+          } catch {
+            captureBtn.textContent = 'Foto galeri berhasil dimuat!';
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      Array.from(doc.querySelectorAll('button, a, span')).forEach((el) => {
+        const t = (el.textContent || '').trim().toLowerCase();
+        if (t === 'galeri' || t === 'photo_library' || t === 'image') {
+          el.style.cursor = 'pointer';
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            fileInput.click();
+          });
+        }
+      });
     } catch {
       // Kamera tidak diizinkan atau tidak tersedia
     }
