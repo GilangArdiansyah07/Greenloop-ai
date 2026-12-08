@@ -437,6 +437,13 @@
           openSellModal();
           return;
         }
+        if (text.includes('tukar')) {
+          e.preventDefault();
+          target.textContent = 'Penukaran Diproses ✓';
+          target.disabled = true;
+          target.classList.add('opacity-80');
+          return;
+        }
         if (text.includes('pesan') || text.includes('beli') || text.includes('order')) {
           e.preventDefault();
           const cardTitle = target.closest('div, article, section')?.querySelector('h2, h3, h4')?.textContent?.trim();
