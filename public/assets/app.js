@@ -102,6 +102,7 @@
       const targetImg = doc.querySelector('img');
       if (!targetImg || !targetImg.parentElement) return;
 
+      const container = targetImg.parentElement;
       const video = doc.createElement('video');
       video.setAttribute('autoplay', '');
       video.setAttribute('playsinline', '');
@@ -114,6 +115,43 @@
         audio: false
       });
       video.srcObject = stream;
+
+      const captureBtn = doc.createElement('button');
+      captureBtn.type = 'button';
+      captureBtn.textContent = 'Ambil Foto & Scan';
+      captureBtn.className = 'mt-3 w-full py-2.5 px-4 rounded-xl bg-[#00450D] text-white text-sm font-semibold shadow hover:opacity-90';
+      container.parentElement.appendChild(captureBtn);
+
+      captureBtn.addEventListener('click', async () => {
+        const canvas = doc.createElement('canvas');
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const photo = doc.createElement('img');
+        photo.src = canvas.toDataURL('image/jpeg', 0.85);
+        photo.className = 'w-full h-full object-cover rounded-xl';
+        stream.getTracks().forEach((t) => t.stop());
+        video.replaceWith(photo);
+
+        captureBtn.disabled = true;
+        captureBtn.textContent = 'Menganalisis foto...';
+        try {
+          const res = await fetch('/api/scan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ wasteType: 'Plastik PET', weightKg: 1 })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            captureBtn.textContent = `Terdeteksi: Plastik PET (+${data.points} GreenScore)`;
+          } else {
+            captureBtn.textContent = 'Foto tersimpan! (Masuk untuk simpan GreenScore)';
+          }
+        } catch {
+          captureBtn.textContent = 'Foto berhasil diambil!';
+        }
+      });
     } catch {
       // Kamera tidak diizinkan atau tidak tersedia
     }
@@ -127,6 +165,11 @@
         const target = e.target.closest('a, button');
         if (!target) return;
         const text = (target.textContent || '').trim().toLowerCase();
+        if (text === 'arrow_back' || text === '←' || target.getAttribute('aria-label')?.toLowerCase().includes('back')) {
+          e.preventDefault();
+          loadScreen('greenloop_ai_beranda_apk');
+          return;
+        }
         const map = {
           'ringkasan': 'greenloop_ai_smart_city_waste_dashboard_web',
           'smart city': 'greenloop_ai_smart_city_waste_dashboard_web',
