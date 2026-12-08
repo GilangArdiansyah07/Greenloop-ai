@@ -194,6 +194,7 @@
         sellStatus.className = 'text-xs font-medium text-green-700';
         sellForm.reset();
         refreshLiveStats();
+        renderLiveMarketplace();
       }
       sellStatus.classList.remove('hidden');
     } catch {
@@ -216,6 +217,9 @@
     }
     if (currentScreen === 'greenloop_ai_aktivitas_apk') {
       renderLiveActivities();
+    }
+    if (currentScreen === 'greenloop_ai_waste_marketplace_web' || currentScreen === 'greenloop_ai_waste_marketplace_apk') {
+      renderLiveMarketplace();
     }
   });
 
@@ -695,6 +699,47 @@
     });
   });
 
+  async function renderLiveMarketplace() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      const res = await fetch('/api/marketplace');
+      const data = await res.json();
+      const items = data.items || [];
+      if (!items.length) return;
+
+      const existing = doc.getElementById('live-marketplace-section');
+      if (existing) existing.remove();
+
+      const main = doc.querySelector('main') || doc.body;
+      const section = doc.createElement('section');
+      section.id = 'live-marketplace-section';
+      section.className = 'p-4 space-y-3';
+      section.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-wider text-[#00450D]">Listing Terbaru (Live)</h3>`;
+
+      const grid = doc.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
+      items.slice(0, 6).forEach((item) => {
+        const card = doc.createElement('div');
+        card.className = 'p-3 rounded-xl bg-white border border-[#C0C9BB] shadow-sm flex flex-col justify-between gap-2';
+        card.innerHTML = `
+          <div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#CAE8C2] text-[#1E361C]">${item.category}</span>
+            <h4 class="text-sm font-bold text-[#191D17] mt-1">${item.title}</h4>
+            <p class="text-xs text-[#41493E]">${item.weightKg} kg • Rp ${Number(item.pricePerKg).toLocaleString('id-ID')}/kg</p>
+            <p class="text-[11px] text-[#717A6D]">${item.location} • ${item.seller}</p>
+          </div>
+          <button type="button" class="w-full py-1.5 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Pesan</button>
+        `;
+        grid.appendChild(card);
+      });
+      section.appendChild(grid);
+      main.prepend(section);
+    } catch {
+      // Ignore
+    }
+  }
+
   async function renderLiveActivities() {
     try {
       const doc = frame.contentDocument;
@@ -773,6 +818,7 @@
         sellStatus.className = 'text-xs font-medium text-green-700';
         sellForm.reset();
         refreshLiveStats();
+        renderLiveMarketplace();
       }
       sellStatus.classList.remove('hidden');
     } catch {
