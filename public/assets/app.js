@@ -448,6 +448,25 @@
           target.classList.add('opacity-80');
           return;
         }
+        if (text.includes('mulai belajar') || text.includes('pelajari') || text.includes('kuis')) {
+          e.preventDefault();
+          target.textContent = 'Materi Dibuka ✓';
+          target.disabled = true;
+          target.classList.add('opacity-80');
+          return;
+        }
+        if (text.includes('hitung') || text.includes('konversi') || text.includes('simulasi')) {
+          e.preventDefault();
+          target.textContent = 'Estimasi Dihitung ✓';
+          target.disabled = true;
+          target.classList.add('opacity-80');
+          return;
+        }
+        if (text.includes('edit profil') || text.includes('pengaturan')) {
+          e.preventDefault();
+          openAuthModal();
+          return;
+        }
         if (text.includes('pesan') || text.includes('beli') || text.includes('order')) {
           e.preventDefault();
           const cardTitle = target.closest('div, article, section')?.querySelector('h2, h3, h4')?.textContent?.trim();
@@ -466,6 +485,7 @@
           'eco learning': 'greenloop_ai_ai_eco_learning_apk',
           'beranda': 'greenloop_ai_beranda_apk',
           'scan': 'greenloop_ai_scan_kamera_apk',
+          'pindai': 'greenloop_ai_scan_kamera_apk',
           'aktivitas': 'greenloop_ai_aktivitas_apk',
           'notifikasi': 'greenloop_ai_notifikasi_apk',
           'akun': 'greenloop_ai_akun_apk',
