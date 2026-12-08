@@ -270,6 +270,13 @@
           fetch('/api/notifications/read', { method: 'POST' });
           return;
         }
+        if (text.includes('pesan') || text.includes('beli') || text.includes('order')) {
+          e.preventDefault();
+          target.textContent = 'Pesanan Diterima ✓';
+          target.disabled = true;
+          target.classList.add('opacity-80');
+          return;
+        }
         const map = {
           'ringkasan': 'greenloop_ai_smart_city_waste_dashboard_web',
           'smart city': 'greenloop_ai_smart_city_waste_dashboard_web',
