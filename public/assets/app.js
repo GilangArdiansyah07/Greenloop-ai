@@ -735,6 +735,8 @@
           el.textContent = currentUser.name;
         } else if (/yohana@teknokrat\.ac\.id/i.test(txt)) {
           el.textContent = `${currentUser.email} • GreenLoop Member`;
+        } else if (/yohana/i.test(txt)) {
+          el.textContent = txt.replace(/yohana/gi, currentUser.name.split(' ')[0]);
         }
       });
     } catch {
