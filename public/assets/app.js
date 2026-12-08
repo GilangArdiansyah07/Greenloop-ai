@@ -485,6 +485,24 @@
           openAuthModal();
           return;
         }
+        if (text.includes('bank sampah mitra')) {
+          e.preventDefault();
+          alert('Bank Sampah Mitra Aktif:\nBank Sampah Melati Kedaton\nJl. Teuku Umar No. 12 • Jam Operasional: 08:00 - 17:00 WIB');
+          return;
+        }
+        if (text.includes('metode pencairan')) {
+          e.preventDefault();
+          const acc = window.prompt('Masukkan nomor E-Wallet (GoPay/OVO/DANA) atau Rekening untuk pencairan insentif:');
+          if (acc && acc.trim()) {
+            alert(`Metode pencairan "${acc.trim()}" berhasil disimpan!`);
+          }
+          return;
+        }
+        if (text.includes('pusat bantuan')) {
+          e.preventDefault();
+          loadScreen('greenloop_ai_ai_eco_learning_apk');
+          return;
+        }
         if (text.includes('pesan') || text.includes('beli') || text.includes('order')) {
           e.preventDefault();
           const cardTitle = target.closest('div, article, section')?.querySelector('h2, h3, h4')?.textContent?.trim();
