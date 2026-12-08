@@ -116,13 +116,18 @@
       });
       video.srcObject = stream;
 
+      const badge = Array.from(doc.querySelectorAll('span, div, p')).find(
+        (el) => el.children.length === 0 && /terdeteksi/i.test(el.textContent || '')
+      );
+      if (badge) badge.textContent = 'Siap Memindai...';
+
       const captureBtn = doc.createElement('button');
       captureBtn.type = 'button';
       captureBtn.textContent = 'Ambil Foto & Scan';
       captureBtn.className = 'mt-3 w-full py-2.5 px-4 rounded-xl bg-[#00450D] text-white text-sm font-semibold shadow hover:opacity-90';
       container.parentElement.appendChild(captureBtn);
 
-      captureBtn.addEventListener('click', async () => {
+      const handleCapture = async () => {
         const canvas = doc.createElement('canvas');
         canvas.width = video.videoWidth || 640;
         canvas.height = video.videoHeight || 480;
@@ -136,6 +141,7 @@
 
         captureBtn.disabled = true;
         captureBtn.textContent = 'Menganalisis foto...';
+        if (badge) badge.textContent = 'Menganalisis...';
         try {
           const res = await fetch('/api/scan', {
             method: 'POST',
@@ -144,14 +150,25 @@
           });
           if (res.ok) {
             const data = await res.json();
+            if (badge) badge.textContent = 'Terdeteksi: Plastik PET';
             captureBtn.textContent = `Terdeteksi: Plastik PET (+${data.points} GreenScore)`;
           } else {
+            if (badge) badge.textContent = 'Terdeteksi: Plastik PET';
             captureBtn.textContent = 'Foto tersimpan! (Masuk untuk simpan GreenScore)';
           }
         } catch {
+          if (badge) badge.textContent = 'Foto diambil';
           captureBtn.textContent = 'Foto berhasil diambil!';
         }
-      });
+      };
+
+      captureBtn.addEventListener('click', handleCapture);
+      const shutterBtn = Array.from(doc.querySelectorAll('button')).find(
+        (b) => b !== captureBtn && b.className.includes('rounded-full') && b.offsetHeight >= 48
+      );
+      if (shutterBtn) {
+        shutterBtn.addEventListener('click', handleCapture);
+      }
     } catch {
       // Kamera tidak diizinkan atau tidak tersedia
     }
