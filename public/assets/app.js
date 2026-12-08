@@ -98,6 +98,26 @@
     }
   }
 
+  const orderModal = document.getElementById('order-modal');
+  const closeOrderBtn = document.getElementById('close-order-btn');
+  const orderForm = document.getElementById('order-form');
+  const orderItemInput = document.getElementById('order-item');
+  const orderSuccess = document.getElementById('order-success');
+
+  function openOrderModal(itemName) {
+    orderItemInput.value = itemName;
+    orderSuccess.classList.add('hidden');
+    orderModal.classList.remove('hidden');
+  }
+
+  closeOrderBtn.addEventListener('click', () => orderModal.classList.add('hidden'));
+  orderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const qty = document.getElementById('order-qty').value;
+    orderSuccess.textContent = `Pesanan ${orderItemInput.value} (${qty} kg) berhasil dibuat! Kurir GreenLoop akan menghubungi Anda.`;
+    orderSuccess.classList.remove('hidden');
+  });
+
   renderNav();
   }
 
@@ -272,9 +292,8 @@
         }
         if (text.includes('pesan') || text.includes('beli') || text.includes('order')) {
           e.preventDefault();
-          target.textContent = 'Pesanan Diterima ✓';
-          target.disabled = true;
-          target.classList.add('opacity-80');
+          const cardTitle = target.closest('div, article, section')?.querySelector('h2, h3, h4')?.textContent?.trim();
+          openOrderModal(cardTitle || 'Material Daur Ulang');
           return;
         }
         const map = {
@@ -458,6 +477,26 @@
       alert('Gagal mengunduh laporan.');
     }
   }
+
+  const orderModal = document.getElementById('order-modal');
+  const closeOrderBtn = document.getElementById('close-order-btn');
+  const orderForm = document.getElementById('order-form');
+  const orderItemInput = document.getElementById('order-item');
+  const orderSuccess = document.getElementById('order-success');
+
+  function openOrderModal(itemName) {
+    orderItemInput.value = itemName;
+    orderSuccess.classList.add('hidden');
+    orderModal.classList.remove('hidden');
+  }
+
+  closeOrderBtn.addEventListener('click', () => orderModal.classList.add('hidden'));
+  orderForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const qty = document.getElementById('order-qty').value;
+    orderSuccess.textContent = `Pesanan ${orderItemInput.value} (${qty} kg) berhasil dibuat! Kurir GreenLoop akan menghubungi Anda.`;
+    orderSuccess.classList.remove('hidden');
+  });
 
   renderNav();
   refreshSession();

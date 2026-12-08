@@ -125,6 +125,42 @@
     </div>
   </div>
 
+  <!-- Order Modal -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="order-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Pemesanan Waste Marketplace</h2>
+        <button id="close-order-btn" type="button" aria-label="Tutup modal pemesanan" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+      </div>
+      <form id="order-form" class="space-y-3">
+        <div>
+          <label for="order-item" class="block text-xs font-medium mb-1">Item / Material</label>
+          <input id="order-item" type="text" required readonly class="w-full rounded-lg border-light-outline-variant bg-gray-50 text-sm dark:bg-dark-background" />
+        </div>
+        <div>
+          <label for="order-qty" class="block text-xs font-medium mb-1">Jumlah (kg)</label>
+          <input id="order-qty" type="number" min="1" value="5" required class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+        </div>
+        <div>
+          <label for="order-address" class="block text-xs font-medium mb-1">Alamat Pengiriman</label>
+          <input id="order-address" type="text" required placeholder="Jl. Merdeka No. 10, Jakarta" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+        </div>
+        <div>
+          <label for="order-payment" class="block text-xs font-medium mb-1">Metode Pembayaran</label>
+          <select id="order-payment" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="E-Wallet">E-Wallet (QRIS / GoPay / OVO)</option>
+            <option value="Tukar GreenScore">Tukar Poin GreenScore</option>
+          </select>
+        </div>
+        <p id="order-success" class="hidden text-xs text-green-700 dark:text-green-400 font-medium"></p>
+        <button id="order-submit-btn" type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
+          Konfirmasi Pesanan
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="/assets/app.js"></script>
 </body>
 </html>
