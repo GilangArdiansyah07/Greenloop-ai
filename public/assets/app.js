@@ -1,11 +1,5 @@
 (() => {
   const SCREENS = {
-    web: [
-      { id: 'greenloop_ai_smart_city_waste_dashboard_web', label: 'Smart City Dashboard' },
-      { id: 'greenloop_ai_greenscore_web', label: 'GreenScore' },
-      { id: 'greenloop_ai_waste_marketplace_web', label: 'Waste Marketplace' },
-      { id: 'greenloop_ai_ai_waste_to_wealth_web', label: 'AI Waste to Wealth' }
-    ],
     apk: [
       { id: 'greenloop_ai_beranda_apk', label: 'Beranda' },
       { id: 'greenloop_ai_scan_kamera_apk', label: 'Scan Kamera' },
@@ -19,16 +13,14 @@
     ]
   };
 
-  let currentMode = 'web';
-  let currentScreen = SCREENS.web[0].id;
+  let currentMode = 'apk';
+  let currentScreen = SCREENS.apk[0].id;
   let authMode = 'login';
   let currentUser = null;
 
   const navList = document.getElementById('screen-nav-list');
   const frame = document.getElementById('stitch-frame');
   const loadingEl = document.getElementById('loading-indicator');
-  const modeWebBtn = document.getElementById('mode-web-btn');
-  const modeApkBtn = document.getElementById('mode-apk-btn');
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
 
   const authStatusArea = document.getElementById('auth-status-area');
@@ -42,6 +34,7 @@
   const authSubmitBtn = document.getElementById('auth-submit-btn');
 
   function renderNav() {
+    if (!navList) return;
     navList.innerHTML = '';
     SCREENS[currentMode].forEach((screen) => {
       const btn = document.createElement('button');
@@ -635,27 +628,17 @@
     }
   }
 
-  function setMode(mode) {
-    currentMode = mode;
-    const isWeb = mode === 'web';
-    modeWebBtn.setAttribute('aria-selected', String(isWeb));
-    modeApkBtn.setAttribute('aria-selected', String(!isWeb));
-    modeWebBtn.className = isWeb
-      ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-primary text-white'
-      : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-surface-container text-light-on-surface dark:bg-white/10 dark:text-white';
-    modeApkBtn.className = !isWeb
-      ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-primary text-white'
-      : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-surface-container text-light-on-surface dark:bg-white/10 dark:text-white';
-    loadScreen(SCREENS[mode][0].id);
+  function setMode() {
+    currentMode = 'apk';
+    loadScreen(SCREENS.apk[0].id);
   }
 
-  modeWebBtn.addEventListener('click', () => setMode('web'));
-  modeApkBtn.addEventListener('click', () => setMode('apk'));
-
-  themeToggleBtn.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
-    syncFrameTheme();
-  });
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      syncFrameTheme();
+    });
+  }
 
   function openAuthModal() {
     authModal.classList.remove('hidden');
@@ -689,6 +672,7 @@
       const data = await res.json();
       currentUser = data.user || null;
       syncUserProfileInIframe();
+      if (!authStatusArea) return;
       if (data.user) {
         authStatusArea.innerHTML = `
           <span class="text-xs font-medium hidden sm:inline">${data.user.name} (${data.user.greenScore} pts)</span>
