@@ -148,6 +148,9 @@
     if (currentScreen === 'greenloop_ai_scan_kamera_apk') {
       initCameraScanner();
     }
+    if (currentScreen === 'greenloop_ai_aktivitas_apk') {
+      renderLiveActivities();
+    }
   });
 
   function fixBrokenImages() {
@@ -535,6 +538,37 @@
       loadScreen('greenloop_ai_aktivitas_apk');
     });
   });
+
+  async function renderLiveActivities() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      const res = await fetch('/api/activities');
+      const data = await res.json();
+      const items = data.items || [];
+      if (!items.length) return;
+
+      const main = doc.querySelector('main') || doc.body;
+      const section = doc.createElement('section');
+      section.className = 'px-4 pt-3 pb-2 space-y-2';
+      section.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-wider text-[#00450D]">Riwayat Pesanan &amp; Scan Terbaru</h3>`;
+      items.slice(0, 5).forEach((item) => {
+        const card = doc.createElement('div');
+        card.className = 'p-3 rounded-xl bg-white border border-[#C0C9BB] flex items-center justify-between gap-2 shadow-sm';
+        card.innerHTML = `
+          <div>
+            <p class="text-sm font-semibold text-[#191D17]">${item.title}</p>
+            <p class="text-xs text-[#41493E]">${item.type === 'marketplace' ? 'Pesanan &amp; Pembayaran' : 'Scan AI'} • ${new Date(item.createdAt).toLocaleString('id-ID')}</p>
+          </div>
+          <span class="text-xs font-bold text-[#166534]">+${item.points} pts</span>
+        `;
+        section.appendChild(card);
+      });
+      main.prepend(section);
+    } catch {
+      // Ignore
+    }
+  }
 
   async function refreshLiveStats() {
     const bar = document.getElementById('live-sync-bar');
