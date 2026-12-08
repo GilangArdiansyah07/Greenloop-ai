@@ -483,14 +483,19 @@
         if (text.includes('tukar') && (currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web')) {
           e.preventDefault();
           const cardTitle = target.closest('div')?.parentElement?.querySelector('h2, h3, h4, p')?.textContent?.trim() || 'Reward GreenScore';
+          const savedPayout = localStorage.getItem('greenloop_payout_method') || '';
           showActionModal({
             title: 'Verifikasi Penukaran Poin',
-            message: `Penukaran "${cardTitle}"\nMasukkan Nomor HP / E-Wallet atau Alamat tujuan:`,
+            message: savedPayout
+              ? `Penukaran "${cardTitle}"\nMetode Pencairan tersimpan: ${savedPayout}\nKonfirmasi atau ubah tujuan pencairan:`
+              : `Penukaran "${cardTitle}"\nAtur Metode Pencairan Insentif terlebih dahulu (Nomor E-Wallet / Rekening):`,
             withInput: true,
-            placeholder: 'Contoh: 08123456789 (GoPay/OVO/DANA)',
+            placeholder: savedPayout || 'Contoh: 08123456789 (GoPay/OVO/DANA)',
             confirmText: 'Konfirmasi Penukaran',
             onConfirm: (val, showStatus) => {
-              if (!val) return showStatus('Harap isi nomor HP / E-Wallet terlebih dahulu.');
+              const finalDest = val || savedPayout;
+              if (!finalDest) return showStatus('Harap isi nomor HP / E-Wallet terlebih dahulu.');
+              localStorage.setItem('greenloop_payout_method', finalDest);
               target.textContent = 'Penukaran Berhasil ✓';
               target.disabled = true;
               target.classList.add('opacity-80');
@@ -500,13 +505,14 @@
                 body: JSON.stringify({
                   item: `Tukar Poin: ${cardTitle}`,
                   qty: 1,
-                  address: val,
+                  address: finalDest,
                   payment: 'Tukar GreenScore'
                 })
               }).then(() => refreshLiveStats()).catch(() => {});
-              showStatus('Penukaran berhasil dicatat! Cek di menu Aktivitas & Notifikasi.');
+              showStatus(`Penukaran ke ${finalDest} berhasil dicatat! Cek di menu Aktivitas & Notifikasi.`);
             }
           });
+          if (savedPayout) infoInput.value = savedPayout;
           return;
         }
         if (text.includes('mulai belajar') || text.includes('pelajari') || text.includes('kuis')) {
@@ -546,6 +552,7 @@
             confirmText: 'Simpan Metode',
             onConfirm: (val, showStatus) => {
               if (!val) return showStatus('Harap masukkan nomor E-Wallet atau Rekening.');
+              localStorage.setItem('greenloop_payout_method', val);
               showStatus(`Metode pencairan "${val}" berhasil disimpan!`);
             }
           });
