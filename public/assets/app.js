@@ -127,8 +127,32 @@
       // tetap tampilkan konfirmasi
     }
 
-    orderSuccess.innerHTML = `Pesanan <b>${item}</b> (${qty} kg) berhasil dibuat dan dicatat ke riwayat! <button type="button" id="go-history-btn" class="underline font-semibold ml-1">Lihat Riwayat</button>`;
+    const totalRp = (qty * 4500).toLocaleString('id-ID');
+    let payDetail = '';
+    if (payment === 'Transfer Bank') {
+      payDetail = 'Transfer ke VA BCA: <b>8801 2345 6789 0123</b>';
+    } else if (payment === 'E-Wallet') {
+      payDetail = 'Scan QRIS GreenLoop / Kode Bayar: <b>GL-QRIS-9042</b>';
+    } else {
+      payDetail = `Tukar <b>${qty * 50} Poin GreenScore</b>`;
+    }
+
+    orderSuccess.innerHTML = `
+      <div class="p-3 rounded-xl bg-green-50 border border-green-200 text-green-900 space-y-1.5">
+        <div class="font-semibold">Total Pembayaran: Rp ${totalRp}</div>
+        <div>${payDetail}</div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="pay-now-btn" class="px-3 py-1 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Bayar Sekarang</button>
+          <button type="button" id="go-history-btn" class="underline font-semibold text-xs">Lihat Riwayat</button>
+        </div>
+      </div>
+    `;
     orderSuccess.classList.remove('hidden');
+    document.getElementById('pay-now-btn')?.addEventListener('click', (ev) => {
+      ev.target.textContent = 'Pembayaran Lunas ✓';
+      ev.target.disabled = true;
+      ev.target.classList.add('opacity-80');
+    });
     document.getElementById('go-history-btn')?.addEventListener('click', () => {
       orderModal.classList.add('hidden');
       setMode('apk');
@@ -529,8 +553,32 @@
       // tetap tampilkan konfirmasi
     }
 
-    orderSuccess.innerHTML = `Pesanan <b>${item}</b> (${qty} kg) berhasil dibuat dan dicatat ke riwayat! <button type="button" id="go-history-btn" class="underline font-semibold ml-1">Lihat Riwayat</button>`;
+    const totalRp = (qty * 4500).toLocaleString('id-ID');
+    let payDetail = '';
+    if (payment === 'Transfer Bank') {
+      payDetail = 'Transfer ke VA BCA: <b>8801 2345 6789 0123</b>';
+    } else if (payment === 'E-Wallet') {
+      payDetail = 'Scan QRIS GreenLoop / Kode Bayar: <b>GL-QRIS-9042</b>';
+    } else {
+      payDetail = `Tukar <b>${qty * 50} Poin GreenScore</b>`;
+    }
+
+    orderSuccess.innerHTML = `
+      <div class="p-3 rounded-xl bg-green-50 border border-green-200 text-green-900 space-y-1.5">
+        <div class="font-semibold">Total Pembayaran: Rp ${totalRp}</div>
+        <div>${payDetail}</div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="pay-now-btn" class="px-3 py-1 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Bayar Sekarang</button>
+          <button type="button" id="go-history-btn" class="underline font-semibold text-xs">Lihat Riwayat</button>
+        </div>
+      </div>
+    `;
     orderSuccess.classList.remove('hidden');
+    document.getElementById('pay-now-btn')?.addEventListener('click', (ev) => {
+      ev.target.textContent = 'Pembayaran Lunas ✓';
+      ev.target.disabled = true;
+      ev.target.classList.add('opacity-80');
+    });
     document.getElementById('go-history-btn')?.addEventListener('click', () => {
       orderModal.classList.add('hidden');
       setMode('apk');
