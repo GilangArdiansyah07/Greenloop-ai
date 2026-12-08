@@ -1,0 +1,156 @@
+const crypto = require('crypto');
+const { readDb, writeDb } = require('../lib/db');
+const { getSessionUser } = require('../lib/auth');
+const { sendJson, readJsonBody } = require('../lib/http');
+
+function normalizeApiPath(url = '') {
+  const clean = url.split('?')[0];
+  return clean.replace(/^\/api\/?/, '').replace(/\/+$/, '');
+}
+
+module.exports = async function handler(req, res) {
+  const route = normalizeApiPath(req.url);
+  const method = req.method || 'GET';
+
+  if (route === 'health' && method === 'GET') {
+    return sendJson(res, 200, { status: 'ok', service: 'greenloop-api' });
+  }
+
+  const db = readDb();
+
+  if (route === 'dashboard' && method === 'GET') {
+    const totalRecycledKg = db.users.reduce((sum, u) => sum + (u.recycledKg || 0), 0);
+    const totalCo2SavedKg = db.users.reduce((sum, u) => sum + (u.co2SavedKg || 0), 0);
+    return sendJson(res, 200, {
+      totalRecycledKg: Number(totalRecycledKg.toFixed(1)),
+      totalCo2SavedKg: Number(totalCo2SavedKg.toFixed(1)),
+      activeUsers: db.users.length,
+      marketplaceListings: db.marketplace.length,
+      smartBinsOnline: 128
+    });
+  }
+
+  if (route === 'greenscore' && method === 'GET') {
+    const session = getSessionUser(req);
+    const currentUser = session ? db.users.find((u) => u.id === session.id) : db.users[0];
+    const leaderboard = [...db.users]
+      .sort((a, b) => b.greenScore - a.greenScore)
+      .slice(0, 10)
+      .map((u) => ({ id: u.id, name: u.name, greenScore: u.greenScore, level: u.level }));
+
+    return sendJson(res, 200, {
+      current: currentUser
+        ? {
+            greenScore: currentUser.greenScore,
+            level: currentUser.level,
+            co2SavedKg: currentUser.co2SavedKg,
+            recycledKg: currentUser.recycledKg
+          }
+        : null,
+      leaderboard
+    });
+  }
+
+  if (route === 'marketplace' && method === 'GET') {
+    return sendJson(res, 200, { items: db.marketplace });
+  }
+
+  if (route === 'marketplace' && method === 'POST') {
+    const session = getSessionUser(req);
+    if (!session) {
+      return sendJson(res, 401, { error: 'Silakan masuk terlebih dahulu' });
+    }
+    try {
+      const body = await readJsonBody(req);
+      const title = typeof body.title === 'string' ? body.title.trim() : '';
+      const category = typeof body.category === 'string' ? body.category.trim() : 'Plastik';
+      const weightKg = Number(body.weightKg);
+      const pricePerKg = Number(body.pricePerKg);
+      const location = typeof body.location === 'string' ? body.location.trim() : 'Indonesia';
+
+      if (title.length < 3 || !Number.isFinite(weightKg) || weightKg <= 0 || !Number.isFinite(pricePerKg) || pricePerKg <= 0) {
+        return sendJson(res, 400, { error: 'Data listing marketplace tidak valid' });
+      }
+
+      const item = {
+        id: `mkt-${crypto.randomUUID().slice(0, 8)}`,
+        title,
+        category,
+        pricePerKg,
+        weightKg,
+        location,
+        seller: session.name || 'Pengguna GreenLoop',
+        status: 'available'
+      };
+      db.marketplace.unshift(item);
+      writeDb(db);
+      return sendJson(res, 201, { item });
+    } catch {
+      return sendJson(res, 400, { error: 'Permintaan tidak valid' });
+    }
+  }
+
+  if (route === 'scan' && method === 'POST') {
+    const session = getSessionUser(req);
+    if (!session) {
+      return sendJson(res, 401, { error: 'Silakan masuk untuk menyimpan hasil scan' });
+    }
+    try {
+      const body = await readJsonBody(req);
+      const wasteType = typeof body.wasteType === 'string' ? body.wasteType.trim() : 'Plastik PET';
+      const weightKg = Number(body.weightKg) > 0 ? Number(body.weightKg) : 0.5;
+      const points = Math.max(10, Math.round(weightKg * 25));
+      const co2SavedKg = Number((weightKg * 1.5).toFixed(2));
+
+      const user = db.users.find((u) => u.id === session.id);
+      if (user) {
+        user.greenScore += points;
+        user.recycledKg = Number((user.recycledKg + weightKg).toFixed(2));
+        user.co2SavedKg = Number((user.co2SavedKg + co2SavedKg).toFixed(2));
+      }
+
+      const activity = {
+        id: `act-${crypto.randomUUID().slice(0, 8)}`,
+        userId: session.id,
+        type: 'scan',
+        title: `Scan ${wasteType} (${weightKg} kg)`,
+        points,
+        co2SavedKg,
+        createdAt: new Date().toISOString()
+      };
+      db.activities.unshift(activity);
+      db.notifications.unshift({
+        id: `notif-${crypto.randomUUID().slice(0, 8)}`,
+        title: `GreenScore +${points} Poin`,
+        message: `Scan ${wasteType} berhasil dicatat.`,
+        read: false,
+        createdAt: new Date().toISOString()
+      });
+      writeDb(db);
+
+      return sendJson(res, 201, { activity, points, co2SavedKg });
+    } catch {
+      return sendJson(res, 400, { error: 'Permintaan tidak valid' });
+    }
+  }
+
+  if (route === 'activities' && method === 'GET') {
+    return sendJson(res, 200, { items: db.activities });
+  }
+
+  if (route === 'notifications' && method === 'GET') {
+    return sendJson(res, 200, { items: db.notifications });
+  }
+
+  if (route === 'notifications/read' && method === 'POST') {
+    db.notifications = db.notifications.map((n) => ({ ...n, read: true }));
+    writeDb(db);
+    return sendJson(res, 200, { ok: true });
+  }
+
+  if (route === 'articles' && method === 'GET') {
+    return sendJson(res, 200, { items: db.articles });
+  }
+
+  return sendJson(res, 404, { error: `Endpoint /api/${route} tidak ditemukan` });
+};

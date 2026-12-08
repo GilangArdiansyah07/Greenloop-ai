@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenLoop AI — Smart City Waste &amp; Circular Economy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#00450D',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1B5E20',
+            'light-secondary-container': '#CAE8C2',
+            'light-on-secondary-container': '#1E361C',
+            'light-background': '#F7FBF1',
+            'light-surface': '#F7FBF1',
+            'light-surface-container': '#ECEFE6',
+            'light-surface-container-high': '#E6E9E0',
+            'light-on-surface': '#191D17',
+            'light-on-surface-variant': '#41493E',
+            'light-outline-variant': '#C0C9BB',
+            'dark-primary': '#91D78A',
+            'dark-on-primary': '#003909',
+            'dark-background': '#10140F',
+            'dark-surface': '#10140F',
+            'dark-surface-container': '#1C201B',
+            'dark-on-surface': '#E0E4DB'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface min-h-screen flex flex-col">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-light-outline-variant/60 dark:border-white/10 bg-white/90 dark:bg-dark-surface-container/95 backdrop-blur px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-light-primary text-white flex items-center justify-center font-bold text-lg" aria-hidden="true">G</div>
+      <div>
+        <h1 class="font-bold text-base leading-tight text-light-primary dark:text-dark-primary">GreenLoop AI</h1>
+        <p class="text-xs text-light-on-surface-variant dark:text-gray-400">Smart City Waste &amp; Circular Economy</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Mode Tampilan">
+      <button id="mode-web-btn" type="button" role="tab" aria-selected="true"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-primary text-white focus:outline-none focus:ring-2 focus:ring-light-primary">
+        Web Dashboard (5)
+      </button>
+      <button id="mode-apk-btn" type="button" role="tab" aria-selected="false"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-surface-container text-light-on-surface dark:bg-white/10 dark:text-white focus:outline-none focus:ring-2 focus:ring-light-primary">
+        Mobile APK (9)
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle-btn" type="button" aria-label="Ganti tema terang atau gelap"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-light-outline-variant dark:border-white/15 hover:bg-light-surface-container dark:hover:bg-white/10">
+        Tema
+      </button>
+      <div id="auth-status-area" class="flex items-center gap-2">
+        <button id="open-auth-btn" type="button"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-secondary-container text-light-on-secondary-container hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-light-primary">
+          Masuk / Daftar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Screen Navigation Bar -->
+  <nav aria-label="Navigasi Halaman" class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant/50 dark:border-white/10 px-4 py-2 overflow-x-auto">
+    <div id="screen-nav-list" class="flex items-center gap-2 min-w-max"></div>
+  </nav>
+
+  <!-- Main Viewport -->
+  <main class="flex-1 flex flex-col items-center justify-start p-2 sm:p-4">
+    <div id="loading-indicator" class="hidden text-sm text-light-on-surface-variant py-6" role="status" aria-live="polite">
+      Memuat halaman...
+    </div>
+    <div id="frame-wrapper" class="w-full flex-1 flex justify-center">
+      <iframe id="stitch-frame" title="Tampilan GreenLoop AI"
+        class="w-full min-h-[calc(100vh-140px)] rounded-xl border border-light-outline-variant/60 dark:border-white/10 bg-white shadow-sm transition-all"
+        src="/pages/greenloop_ai_smart_city_waste_dashboard_web.html"></iframe>
+    </div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="auth-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Masuk ke GreenLoop AI</h2>
+        <button id="close-auth-btn" type="button" aria-label="Tutup modal" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+      </div>
+
+      <div class="flex gap-2 mb-4">
+        <button id="tab-login" type="button" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-light-primary text-white">Masuk</button>
+        <button id="tab-register" type="button" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-light-surface-container text-light-on-surface">Daftar</button>
+      </div>
+
+      <form id="auth-form" class="space-y-3">
+        <div id="name-field" class="hidden">
+          <label for="auth-name" class="block text-xs font-medium mb-1">Nama Lengkap</label>
+          <input id="auth-name" type="text" placeholder="Nama Anda" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+        </div>
+        <div>
+          <label for="auth-email" class="block text-xs font-medium mb-1">Email</label>
+          <input id="auth-email" type="email" required placeholder="nama@greenloop.id" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+        </div>
+        <div>
+          <label for="auth-password" class="block text-xs font-medium mb-1">Kata Sandi</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+        </div>
+        <p id="auth-error" class="hidden text-xs text-red-600 dark:text-red-400" role="alert"></p>
+        <button id="auth-submit-btn" type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
+          Masuk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

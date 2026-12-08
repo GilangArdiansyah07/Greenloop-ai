@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenLoop AI — Detail Artikel (Web)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#00450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E20',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4B6547',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE8C2',
+        'light-on-secondary-container': '#1E361C',
+        'light-tertiary': '#6B1D3D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#883454',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FBF1',
+        'light-on-background': '#191D17',
+        'light-surface': '#F7FBF1',
+        'light-surface-dim': '#D8DBD2',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F5EC',
+        'light-surface-container': '#ECEFE6',
+        'light-surface-container-high': '#E6E9E0',
+        'light-surface-container-highest': '#E0E4DB',
+        'light-on-surface': '#191D17',
+        'light-surface-variant': '#DCE5D6',
+        'light-on-surface-variant': '#41493E',
+        'light-outline': '#717A6D',
+        'light-outline-variant': '#C0C9BB',
+        'light-inverse-surface': '#2D322C',
+        'light-inverse-on-surface': '#EFF2E9',
+        'light-inverse-primary': '#91D78A',
+        'dark-primary': '#91D78A',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#1B5E20',
+        'dark-on-primary-container': '#90D689',
+        'dark-secondary': '#B1CFAA',
+        'dark-on-secondary': '#1E361C',
+        'dark-secondary-container': '#364F33',
+        'dark-on-secondary-container': '#A3C09C',
+        'dark-tertiary': '#FFB1C8',
+        'dark-on-tertiary': '#5D1133',
+        'dark-tertiary-container': '#883454',
+        'dark-on-tertiary-container': '#FFAEC6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#10140F',
+        'dark-on-background': '#E0E4DB',
+        'dark-surface': '#10140F',
+        'dark-surface-dim': '#10140F',
+        'dark-surface-bright': '#363A34',
+        'dark-surface-container-lowest': '#0B0F0A',
+        'dark-surface-container-low': '#191D17',
+        'dark-surface-container': '#1D211B',
+        'dark-surface-container-high': '#272B25',
+        'dark-surface-container-highest': '#323630',
+        'dark-on-surface': '#E0E4DB',
+        'dark-surface-variant': '#41493E',
+        'dark-on-surface-variant': '#C0C9BB',
+        'dark-outline': '#8A9386',
+        'dark-outline-variant': '#41493E',
+        'dark-inverse-surface': '#E0E4DB',
+        'dark-inverse-on-surface': '#2D322C',
+        'dark-inverse-primary': '#2A6B2C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (verbatim shell from SmartCityWasteDashboard, active: AI Eco-Learning) -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-[1024px] bg-light-primary-container text-light-on-primary-container flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex h-10 w-10 items-center justify-center rounded-md bg-light-on-primary-container/15">
+            <span class="material-symbols-outlined text-light-on-primary-container text-[22px]">recycling</span>
+          </div>
+          <div>
+            <p class="font-headline text-title-lg text-light-on-primary-container leading-none" data-design-text-token="title-lg">GREENLOOP AI</p>
+            <p class="font-body text-body-sm text-light-on-primary-container/90" data-design-text-token="body-sm">Smart Waste Management</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navigasi Utama Web" class="flex flex-col gap-gutter-xs">
+          <a href="#ringkasan" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-sm text-light-on-primary-container/90 hover:bg-light-on-primary-container/10 hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="label-lg">Ringkasan</span>
+          </a>
+          <a href="#ai-waste" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-sm text-light-on-primary-container/90 hover:bg-light-on-primary-container/10 hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            <span data-design-text-token="label-lg">AI Waste-to-Wealth</span>
+          </a>
+          <a href="#eco-learning" class="flex items-center gap-gutter-md rounded-md bg-light-on-primary-container/15 px-gutter-md py-gutter-sm text-light-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">menu_book</span>
+            <span data-design-text-token="label-lg">AI Eco-Learning</span>
+          </a>
+          <a href="#greenscore" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-sm text-light-on-primary-container/90 hover:bg-light-on-primary-container/10 hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span data-design-text-token="label-lg">GreenScore</span>
+          </a>
+          <a href="#marketplace" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-sm text-light-on-primary-container/90 hover:bg-light-on-primary-container/10 hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">storefront</span>
+            <span data-design-text-token="label-lg">Waste Marketplace</span>
+          </a>
+          <a href="#smart-city" class="flex items-center gap-gutter-md rounded-md px-gutter-md py-gutter-sm text-light-on-primary-container/90 hover:bg-light-on-primary-container/10 hover:text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+            <span data-design-text-token="label-lg">Smart City</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Municipal Operator Card -->
+      <div class="rounded-lg bg-light-on-primary-container/10 p-gutter-md flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDDeireFCYpyNKoLluqoFs19PVjpuMSFlA8Kq7E4cR7V1vJG-QoACGkfxnBKBLaY--jR2l5dD2GnElJ3I5maIL2OK63m-o2fzX-XaYP3VZzwcqwWtJXOuxGcW_g6hJGO8xrjGDI-xPSkT2hWKMMF-JlA_w_YcT4uyph6jGMzHOIi9XhEwLhy4MevYqZ3yhAD1iX0SmhQUQpNquh617aHQoy4rsvotfZ97gk-Rm4e-cmSeDRAzyAQ" alt="Operator Dinas Lingkungan Hidup" class="h-10 w-10 rounded-full object-cover shrink-0">
+        <div class="min-w-0">
+          <p class="font-title text-label-lg text-light-on-primary-container" data-design-text-token="label-lg">Yohana Rosilawati</p>
+          <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">DLH Bandar Lampung</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Detail Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Contextual Detail Header -->
+      <header class="px-page-margin-mobile lg:px-page-margin-desktop pt-gutter-lg pb-gutter-base flex flex-wrap items-center justify-between gap-gutter-base border-b border-light-outline-variant/40 bg-light-surface-container-lowest">
+        <div class="flex items-center gap-gutter-md">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs text-light-primary transition-colors duration-state-change hover:bg-light-secondary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Kembali</span>
+          </button>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AI Eco-Learning • Artikel Edukasi</p>
+            <h1 class="font-headline text-title-lg lg:text-headline-md text-light-on-surface" data-design-text-token="headline-md">Detail Artikel Ekonomi Sirkular</h1>
+          </div>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm rounded-md bg-light-primary px-gutter-base py-gutter-sm text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Artikel</span>
+        </button>
+      </header>
+
+      <!-- Two-Column Article & Sidebar Grid -->
+      <main class="p-page-margin-mobile lg:p-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Main Article Body (8 cols) -->
+        <article class="lg:col-span-8 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container px-gutter-sm py-gutter-xs text-on-success-container">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">+50 Poin GreenScore</span>
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">29 Agu 2026 • 5 menit baca</span>
+          </div>
+
+          <h2 class="font-headline text-display-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+            GreenLoop AI: Inovasi Smart Waste Management Berbasis Ekonomi Sirkular
+          </h2>
+
+          <!-- Author Strip -->
+          <div class="flex items-center gap-gutter-md pb-gutter-base border-b border-light-outline-variant/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDDeireFCYpyNKoLluqoFs19PVjpuMSFlA8Kq7E4cR7V1vJG-QoACGkfxnBKBLaY--jR2l5dD2GnElJ3I5maIL2OK63m-o2fzX-XaYP3VZzwcqwWtJXOuxGcW_g6hJGO8xrjGDI-xPSkT2hWKMMF-JlA_w_YcT4uyph6jGMzHOIi9XhEwLhy4MevYqZ3yhAD1iX0SmhQUQpNquh617aHQoy4rsvotfZ97gk-Rm4e-cmSeDRAzyAQ" alt="Yohana Rosilawati" class="h-10 w-10 rounded-full object-cover shrink-0">
+            <div>
+              <p class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Yohana Rosilawati, Dian Oktaviani, Pelita Julia Silaban</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Universitas Teknokrat Indonesia • Bandar Lampung</p>
+            </div>
+          </div>
+
+          <!-- Editorial Hero Image -->
+          <figure class="flex flex-col gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPHo4RZjmhgTP9w-zgx9U9nipw8utoR7RMlmKb2z7VT5_SwhHnPA7isxALVuU_a3YZchpHPjoQ3F18bHqj8bRtZXlSNoqrlNci7NWKLXqdvDfWDpAg_31uQeKzrishu32k203ehslzMMPbpSb3zBktq4jHyZlE0vRfGuIKKvB0nop_3zBFoyrJbxIbYNJryMnYa6CZFRfHE4gulFABsRLG4Ncbzot0TVyCkkm_BLKN1FlawJkp1f6laogI-WQ3UUk" alt="Ilustrasi pengelolaan sampah berbasis ekonomi sirkular GreenLoop AI" class="w-full h-56 lg:h-72 object-cover rounded-lg border border-light-outline-variant/40">
+            <figcaption class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Ilustrasi ekosistem pemilahan sampah terpadu yang menghubungkan masyarakat, Bank Sampah, UMKM, dan Pemerintah Daerah.
+            </figcaption>
+          </figure>
+
+          <!-- Article Sections -->
+          <section class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">1. Mengapa Pemilahan Sampah Perkotaan Perlu AI?</h3>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Pengelolaan sampah perkotaan masih menghadapi rendahnya kebiasaan memilah dari rumah, keterbatasan edukasi praktis, serta belum optimalnya nilai ekonomi material daur ulang. Akibatnya, sebagian besar sampah bernilai jual tetap berakhir di TPA.
+            </p>
+          </section>
+
+          <section class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">2. Alur Sirkular: Pilah–Nilai–Olah–Jual–Kembali</h3>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              GreenLoop AI mengintegrasikan lima pemangku kepentingan dalam satu siklus terhubung agar sampah berubah menjadi aset ekonomi sekaligus data pelayanan publik:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="rounded-md bg-light-surface-container-low p-gutter-base border border-light-outline-variant/40 flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Pilah &amp; Nilai</span>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Masyarakat memindai sampah lewat AI Waste-to-Wealth Generator untuk mengetahui jenis dan estimasi nilai Rp/kg.</p>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low p-gutter-base border border-light-outline-variant/40 flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Olah, Jual &amp; Kembali</span>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Bank Sampah menyalurkan material ke UMKM pengrajin lewat Waste Marketplace, sementara pemerintah memantau via Smart City Dashboard.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">3. Dampak &amp; Evaluasi Awal</h3>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Berdasarkan uji evaluasi terhadap prototipe GreenLoop AI, sebanyak 81,7% responden menilai fitur identifikasi sampah hingga akses pasar relevan dan mudah dipahami untuk meningkatkan partisipasi masyarakat.
+            </p>
+          </section>
+        </article>
+
+        <!-- Right Sidebar (4 cols) -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-base">
+          <!-- Claim GreenScore Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest p-gutter-base shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Klaim Poin Bacaan</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">AI Eco-Learning • Insentif GreenScore</p>
+              </div>
+              <span class="material-symbols-outlined text-light-primary text-[24px]">emoji_events</span>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Selesaikan membaca artikel ini untuk menambahkan +50 Poin GreenScore ke akun Anda.
+            </p>
+            <footer>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-md bg-light-primary px-gutter-lg py-gutter-md text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Selesai &amp; Klaim +50 Poin</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Related Articles -->
+          <section class="rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest p-gutter-base shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Artikel Terkait</h2>
+
+            <a href="#artikel-pet" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest p-gutter-base shadow-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-info-container text-on-info-container">
+                <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Valuasi Plastik PET</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4 menit baca • +35 Poin</p>
+              </div>
+              <span class="material-symbols-outlined text-light-outline text-[20px]">chevron_right</span>
+            </a>
+
+            <a href="#artikel-bank-sampah" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full rounded-lg border border-light-outline-variant/60 bg-light-surface-container-lowest p-gutter-base shadow-sm flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-[20px]">storefront</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Setor Bank Sampah</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 menit baca • +30 Poin</p>
+              </div>
+              <span class="material-symbols-outlined text-light-outline text-[20px]">chevron_right</span>
+            </a>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

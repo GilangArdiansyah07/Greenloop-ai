@@ -1,0 +1,194 @@
+(() => {
+  const SCREENS = {
+    web: [
+      { id: 'greenloop_ai_smart_city_waste_dashboard_web', label: 'Smart City Dashboard' },
+      { id: 'greenloop_ai_greenscore_web', label: 'GreenScore' },
+      { id: 'greenloop_ai_waste_marketplace_web', label: 'Waste Marketplace' },
+      { id: 'greenloop_ai_ai_waste_to_wealth_web', label: 'AI Waste to Wealth' },
+      { id: 'greenloop_ai_detail_artikel_web', label: 'Detail Artikel' }
+    ],
+    apk: [
+      { id: 'greenloop_ai_beranda_apk', label: 'Beranda' },
+      { id: 'greenloop_ai_scan_kamera_apk', label: 'Scan Kamera' },
+      { id: 'greenloop_ai_greenscore_apk', label: 'GreenScore' },
+      { id: 'greenloop_ai_waste_marketplace_apk', label: 'Marketplace' },
+      { id: 'greenloop_ai_ai_waste_to_wealth_apk', label: 'Waste to Wealth' },
+      { id: 'greenloop_ai_ai_eco_learning_apk', label: 'Eco Learning' },
+      { id: 'greenloop_ai_aktivitas_apk', label: 'Aktivitas' },
+      { id: 'greenloop_ai_notifikasi_apk', label: 'Notifikasi' },
+      { id: 'greenloop_ai_akun_apk', label: 'Akun' }
+    ]
+  };
+
+  let currentMode = 'web';
+  let currentScreen = SCREENS.web[0].id;
+  let authMode = 'login';
+
+  const navList = document.getElementById('screen-nav-list');
+  const frame = document.getElementById('stitch-frame');
+  const loadingEl = document.getElementById('loading-indicator');
+  const modeWebBtn = document.getElementById('mode-web-btn');
+  const modeApkBtn = document.getElementById('mode-apk-btn');
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+
+  const authStatusArea = document.getElementById('auth-status-area');
+  const authModal = document.getElementById('auth-modal');
+  const closeAuthBtn = document.getElementById('close-auth-btn');
+  const tabLogin = document.getElementById('tab-login');
+  const tabRegister = document.getElementById('tab-register');
+  const nameField = document.getElementById('name-field');
+  const authForm = document.getElementById('auth-form');
+  const authError = document.getElementById('auth-error');
+  const authSubmitBtn = document.getElementById('auth-submit-btn');
+
+  function renderNav() {
+    navList.innerHTML = '';
+    SCREENS[currentMode].forEach((screen) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const active = screen.id === currentScreen;
+      btn.textContent = screen.label;
+      btn.className = active
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-primary text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-white/80 dark:bg-white/10 text-light-on-surface dark:text-gray-200 hover:bg-white dark:hover:bg-white/20';
+      btn.addEventListener('click', () => loadScreen(screen.id));
+      navList.appendChild(btn);
+    });
+  }
+
+  function loadScreen(screenId) {
+    currentScreen = screenId;
+    loadingEl.classList.remove('hidden');
+    frame.src = `/pages/${screenId}.html`;
+    if (currentMode === 'apk') {
+      frame.classList.add('max-w-[430px]');
+    } else {
+      frame.classList.remove('max-w-[430px]');
+    }
+    renderNav();
+  }
+
+  frame.addEventListener('load', () => {
+    loadingEl.classList.add('hidden');
+    syncFrameTheme();
+  });
+
+  function syncFrameTheme() {
+    const isDark = document.documentElement.classList.contains('dark');
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.documentElement) {
+        doc.documentElement.classList.toggle('dark', isDark);
+      }
+    } catch {
+      // Ignore cross-origin if any
+    }
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    const isWeb = mode === 'web';
+    modeWebBtn.setAttribute('aria-selected', String(isWeb));
+    modeApkBtn.setAttribute('aria-selected', String(!isWeb));
+    modeWebBtn.className = isWeb
+      ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-primary text-white'
+      : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-surface-container text-light-on-surface dark:bg-white/10 dark:text-white';
+    modeApkBtn.className = !isWeb
+      ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-primary text-white'
+      : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-surface-container text-light-on-surface dark:bg-white/10 dark:text-white';
+    loadScreen(SCREENS[mode][0].id);
+  }
+
+  modeWebBtn.addEventListener('click', () => setMode('web'));
+  modeApkBtn.addEventListener('click', () => setMode('apk'));
+
+  themeToggleBtn.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+    syncFrameTheme();
+  });
+
+  function openAuthModal() {
+    authModal.classList.remove('hidden');
+    authError.classList.add('hidden');
+  }
+
+  function closeAuthModal() {
+    authModal.classList.add('hidden');
+  }
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    const isReg = mode === 'register';
+    nameField.classList.toggle('hidden', !isReg);
+    authSubmitBtn.textContent = isReg ? 'Daftar Akun' : 'Masuk';
+    tabLogin.className = !isReg
+      ? 'flex-1 py-2 text-xs font-semibold rounded-lg bg-light-primary text-white'
+      : 'flex-1 py-2 text-xs font-semibold rounded-lg bg-light-surface-container text-light-on-surface';
+    tabRegister.className = isReg
+      ? 'flex-1 py-2 text-xs font-semibold rounded-lg bg-light-primary text-white'
+      : 'flex-1 py-2 text-xs font-semibold rounded-lg bg-light-surface-container text-light-on-surface';
+  }
+
+  closeAuthBtn.addEventListener('click', closeAuthModal);
+  tabLogin.addEventListener('click', () => setAuthMode('login'));
+  tabRegister.addEventListener('click', () => setAuthMode('register'));
+
+  async function refreshSession() {
+    try {
+      const res = await fetch('/api/auth/me');
+      const data = await res.json();
+      if (data.user) {
+        authStatusArea.innerHTML = `
+          <span class="text-xs font-medium hidden sm:inline">${data.user.name} (${data.user.greenScore} pts)</span>
+          <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
+        `;
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+          await fetch('/api/auth/logout', { method: 'POST' });
+          refreshSession();
+        });
+      } else {
+        authStatusArea.innerHTML = `
+          <button id="open-auth-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-secondary-container text-light-on-secondary-container hover:opacity-90">
+            Masuk / Daftar
+          </button>
+        `;
+        document.getElementById('open-auth-btn').addEventListener('click', openAuthModal);
+      }
+    } catch {
+      // Keep default button
+    }
+  }
+
+  authForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    authError.classList.add('hidden');
+    const name = document.getElementById('auth-name').value.trim();
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-password').value;
+
+    const endpoint = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+    const payload = authMode === 'register' ? { name, email, password } : { email, password };
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        authError.textContent = data.error || 'Autentikasi gagal';
+        authError.classList.remove('hidden');
+        return;
+      }
+      closeAuthModal();
+      refreshSession();
+    } catch {
+      authError.textContent = 'Gagal terhubung ke server';
+      authError.classList.remove('hidden');
+    }
+  });
+
+  renderNav();
+  refreshSession();
+})();
