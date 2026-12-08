@@ -22,6 +22,7 @@
   let currentMode = 'web';
   let currentScreen = SCREENS.web[0].id;
   let authMode = 'login';
+  let currentUser = null;
 
   const navList = document.getElementById('screen-nav-list');
   const frame = document.getElementById('stitch-frame');
@@ -221,6 +222,7 @@
     if (currentScreen === 'greenloop_ai_waste_marketplace_web' || currentScreen === 'greenloop_ai_waste_marketplace_apk') {
       renderLiveMarketplace();
     }
+    syncUserProfileInIframe();
   });
 
   function fixBrokenImages() {
@@ -571,6 +573,8 @@
     try {
       const res = await fetch('/api/auth/me');
       const data = await res.json();
+      currentUser = data.user || null;
+      syncUserProfileInIframe();
       if (data.user) {
         authStatusArea.innerHTML = `
           <span class="text-xs font-medium hidden sm:inline">${data.user.name} (${data.user.greenScore} pts)</span>
@@ -718,6 +722,25 @@
       loadScreen('greenloop_ai_aktivitas_apk');
     });
   });
+
+  function syncUserProfileInIframe() {
+    if (!currentUser) return;
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      doc.querySelectorAll('h1, h2, h3, p, span').forEach((el) => {
+        if (el.children.length > 0) return;
+        const txt = el.textContent || '';
+        if (/yohana rosilawati/i.test(txt)) {
+          el.textContent = currentUser.name;
+        } else if (/yohana@teknokrat\.ac\.id/i.test(txt)) {
+          el.textContent = `${currentUser.email} • GreenLoop Member`;
+        }
+      });
+    } catch {
+      // Ignore
+    }
+  }
 
   async function renderLiveMarketplace() {
     try {
