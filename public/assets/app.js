@@ -239,6 +239,33 @@
     }
   });
 
+  const payoutModal = document.getElementById('payout-modal');
+  const closePayoutBtn = document.getElementById('close-payout-btn');
+  const payoutForm = document.getElementById('payout-form');
+  const payoutStatus = document.getElementById('payout-status');
+
+  function openPayoutModal() {
+    payoutStatus.classList.add('hidden');
+    const saved = localStorage.getItem('greenloop_payout_method');
+    if (saved) {
+      payoutStatus.textContent = `Metode aktif saat ini: ${saved}`;
+      payoutStatus.classList.remove('hidden');
+    }
+    payoutModal.classList.remove('hidden');
+  }
+
+  closePayoutBtn.addEventListener('click', () => payoutModal.classList.add('hidden'));
+  payoutForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const provider = document.getElementById('payout-provider').value;
+    const number = document.getElementById('payout-number').value.trim();
+    const holder = document.getElementById('payout-holder').value.trim();
+    const formatted = `${provider} - ${number} (a.n. ${holder})`;
+    localStorage.setItem('greenloop_payout_method', formatted);
+    payoutStatus.textContent = `Berhasil disimpan! Metode aktif: ${formatted}`;
+    payoutStatus.classList.remove('hidden');
+  });
+
   renderNav();
   }
 
@@ -544,18 +571,7 @@
         }
         if (text.includes('metode pencairan')) {
           e.preventDefault();
-          showActionModal({
-            title: 'Metode Pencairan Insentif',
-            message: 'Masukkan nomor E-Wallet (GoPay/OVO/DANA) atau Rekening Bank:',
-            withInput: true,
-            placeholder: 'Contoh: 08123456789 (DANA)',
-            confirmText: 'Simpan Metode',
-            onConfirm: (val, showStatus) => {
-              if (!val) return showStatus('Harap masukkan nomor E-Wallet atau Rekening.');
-              localStorage.setItem('greenloop_payout_method', val);
-              showStatus(`Metode pencairan "${val}" berhasil disimpan!`);
-            }
-          });
+          openPayoutModal();
           return;
         }
         if (text.includes('pusat bantuan')) {
@@ -1034,6 +1050,33 @@
         infoStatus.classList.remove('hidden');
       });
     }
+  });
+
+  const payoutModal = document.getElementById('payout-modal');
+  const closePayoutBtn = document.getElementById('close-payout-btn');
+  const payoutForm = document.getElementById('payout-form');
+  const payoutStatus = document.getElementById('payout-status');
+
+  function openPayoutModal() {
+    payoutStatus.classList.add('hidden');
+    const saved = localStorage.getItem('greenloop_payout_method');
+    if (saved) {
+      payoutStatus.textContent = `Metode aktif saat ini: ${saved}`;
+      payoutStatus.classList.remove('hidden');
+    }
+    payoutModal.classList.remove('hidden');
+  }
+
+  closePayoutBtn.addEventListener('click', () => payoutModal.classList.add('hidden'));
+  payoutForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const provider = document.getElementById('payout-provider').value;
+    const number = document.getElementById('payout-number').value.trim();
+    const holder = document.getElementById('payout-holder').value.trim();
+    const formatted = `${provider} - ${number} (a.n. ${holder})`;
+    localStorage.setItem('greenloop_payout_method', formatted);
+    payoutStatus.textContent = `Berhasil disimpan! Metode aktif: ${formatted}`;
+    payoutStatus.classList.remove('hidden');
   });
 
   renderNav();
