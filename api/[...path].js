@@ -3,6 +3,11 @@ const { readDb, writeDb } = require('../lib/db');
 const { getSessionUser } = require('../lib/auth');
 const { sendJson, readJsonBody } = require('../lib/http');
 
+const loginHandler = require('./auth/login');
+const registerHandler = require('./auth/register');
+const logoutHandler = require('./auth/logout');
+const meHandler = require('./auth/me');
+
 function normalizeApiPath(url = '') {
   const clean = url.split('?')[0];
   return clean.replace(/^\/api\/?/, '').replace(/\/+$/, '');
@@ -11,6 +16,11 @@ function normalizeApiPath(url = '') {
 module.exports = async function handler(req, res) {
   const route = normalizeApiPath(req.url);
   const method = req.method || 'GET';
+
+  if (route === 'auth/login') return loginHandler(req, res);
+  if (route === 'auth/register') return registerHandler(req, res);
+  if (route === 'auth/logout') return logoutHandler(req, res);
+  if (route === 'auth/me') return meHandler(req, res);
 
   if (route === 'health' && method === 'GET') {
     return sendJson(res, 200, { status: 'ok', service: 'greenloop-api' });
