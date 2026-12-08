@@ -4,8 +4,7 @@
       { id: 'greenloop_ai_smart_city_waste_dashboard_web', label: 'Smart City Dashboard' },
       { id: 'greenloop_ai_greenscore_web', label: 'GreenScore' },
       { id: 'greenloop_ai_waste_marketplace_web', label: 'Waste Marketplace' },
-      { id: 'greenloop_ai_ai_waste_to_wealth_web', label: 'AI Waste to Wealth' },
-      { id: 'greenloop_ai_detail_artikel_web', label: 'Detail Artikel' }
+      { id: 'greenloop_ai_ai_waste_to_wealth_web', label: 'AI Waste to Wealth' }
     ],
     apk: [
       { id: 'greenloop_ai_beranda_apk', label: 'Beranda' },
