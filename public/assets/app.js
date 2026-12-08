@@ -443,7 +443,7 @@
           openSellModal();
           return;
         }
-        if (text.includes('tukar')) {
+        if (text.includes('tukar') && (currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web')) {
           e.preventDefault();
           const cardTitle = target.closest('div')?.parentElement?.querySelector('h2, h3, h4, p')?.textContent?.trim() || 'Reward GreenScore';
           target.textContent = 'Penukaran Diproses ✓';
