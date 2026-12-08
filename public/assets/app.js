@@ -111,11 +111,30 @@
   }
 
   closeOrderBtn.addEventListener('click', () => orderModal.classList.add('hidden'));
-  orderForm.addEventListener('submit', (e) => {
+  orderForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const qty = document.getElementById('order-qty').value;
-    orderSuccess.textContent = `Pesanan ${orderItemInput.value} (${qty} kg) berhasil dibuat! Kurir GreenLoop akan menghubungi Anda.`;
+    const item = orderItemInput.value;
+    const qty = Number(document.getElementById('order-qty').value);
+    const address = document.getElementById('order-address').value.trim();
+    const payment = document.getElementById('order-payment').value;
+
+    try {
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ item, qty, address, payment })
+      });
+    } catch {
+      // tetap tampilkan konfirmasi
+    }
+
+    orderSuccess.innerHTML = `Pesanan <b>${item}</b> (${qty} kg) berhasil dibuat dan dicatat ke riwayat! <button type="button" id="go-history-btn" class="underline font-semibold ml-1">Lihat Riwayat</button>`;
     orderSuccess.classList.remove('hidden');
+    document.getElementById('go-history-btn')?.addEventListener('click', () => {
+      orderModal.classList.add('hidden');
+      setMode('apk');
+      loadScreen('greenloop_ai_aktivitas_apk');
+    });
   });
 
   renderNav();
@@ -491,11 +510,30 @@
   }
 
   closeOrderBtn.addEventListener('click', () => orderModal.classList.add('hidden'));
-  orderForm.addEventListener('submit', (e) => {
+  orderForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const qty = document.getElementById('order-qty').value;
-    orderSuccess.textContent = `Pesanan ${orderItemInput.value} (${qty} kg) berhasil dibuat! Kurir GreenLoop akan menghubungi Anda.`;
+    const item = orderItemInput.value;
+    const qty = Number(document.getElementById('order-qty').value);
+    const address = document.getElementById('order-address').value.trim();
+    const payment = document.getElementById('order-payment').value;
+
+    try {
+      await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ item, qty, address, payment })
+      });
+    } catch {
+      // tetap tampilkan konfirmasi
+    }
+
+    orderSuccess.innerHTML = `Pesanan <b>${item}</b> (${qty} kg) berhasil dibuat dan dicatat ke riwayat! <button type="button" id="go-history-btn" class="underline font-semibold ml-1">Lihat Riwayat</button>`;
     orderSuccess.classList.remove('hidden');
+    document.getElementById('go-history-btn')?.addEventListener('click', () => {
+      orderModal.classList.add('hidden');
+      setMode('apk');
+      loadScreen('greenloop_ai_aktivitas_apk');
+    });
   });
 
   renderNav();

@@ -148,6 +148,40 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 200, { items: db.activities });
   }
 
+  if (route === 'orders' && method === 'POST') {
+    try {
+      const body = await readJsonBody(req);
+      const item = typeof body.item === 'string' ? body.item.trim() : 'Material Daur Ulang';
+      const qty = Number(body.qty) > 0 ? Number(body.qty) : 1;
+      const address = typeof body.address === 'string' ? body.address.trim() : '-';
+      const payment = typeof body.payment === 'string' ? body.payment.trim() : 'Transfer Bank';
+      const session = getSessionUser(req);
+
+      const activity = {
+        id: `ord-${crypto.randomUUID().slice(0, 8)}`,
+        userId: session?.id || 'guest',
+        type: 'marketplace',
+        title: `Pesan ${item} (${qty} kg) - ${payment}`,
+        address,
+        points: 15,
+        co2SavedKg: Number((qty * 0.8).toFixed(2)),
+        createdAt: new Date().toISOString()
+      };
+      db.activities.unshift(activity);
+      db.notifications.unshift({
+        id: `notif-${crypto.randomUUID().slice(0, 8)}`,
+        title: 'Pesanan Marketplace Dibuat',
+        message: `${item} (${qty} kg) ke ${address} sedang diproses.`,
+        read: false,
+        createdAt: new Date().toISOString()
+      });
+      writeDb(db);
+      return sendJson(res, 201, { order: activity });
+    } catch {
+      return sendJson(res, 400, { error: 'Data pesanan tidak valid' });
+    }
+  }
+
   if (route === 'notifications' && method === 'GET') {
     return sendJson(res, 200, { items: db.notifications });
   }
