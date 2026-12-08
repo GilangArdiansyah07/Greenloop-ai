@@ -121,13 +121,24 @@
       );
       if (badge) badge.textContent = 'Siap Memindai...';
 
+      const typeSelect = doc.createElement('select');
+      typeSelect.className = 'mt-3 w-full py-2 px-3 rounded-xl border border-[#C0C9BB] bg-white text-[#191D17] text-sm font-medium';
+      ['Plastik PET', 'Botol Kaca', 'Kertas / Kardus', 'Logam / Kaleng'].forEach((label) => {
+        const opt = doc.createElement('option');
+        opt.value = label;
+        opt.textContent = `Jenis Sampah: ${label}`;
+        typeSelect.appendChild(opt);
+      });
+      container.parentElement.appendChild(typeSelect);
+
       const captureBtn = doc.createElement('button');
       captureBtn.type = 'button';
       captureBtn.textContent = 'Ambil Foto & Scan';
-      captureBtn.className = 'mt-3 w-full py-2.5 px-4 rounded-xl bg-[#00450D] text-white text-sm font-semibold shadow hover:opacity-90';
+      captureBtn.className = 'mt-2 w-full py-2.5 px-4 rounded-xl bg-[#00450D] text-white text-sm font-semibold shadow hover:opacity-90';
       container.parentElement.appendChild(captureBtn);
 
       const handleCapture = async () => {
+        const selectedType = typeSelect.value;
         const canvas = doc.createElement('canvas');
         canvas.width = video.videoWidth || 640;
         canvas.height = video.videoHeight || 480;
@@ -146,14 +157,14 @@
           const res = await fetch('/api/scan', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ wasteType: 'Plastik PET', weightKg: 1 })
+            body: JSON.stringify({ wasteType: selectedType, weightKg: 1 })
           });
           if (res.ok) {
             const data = await res.json();
-            if (badge) badge.textContent = 'Terdeteksi: Plastik PET';
-            captureBtn.textContent = `Terdeteksi: Plastik PET (+${data.points} GreenScore)`;
+            if (badge) badge.textContent = `Terdeteksi: ${selectedType}`;
+            captureBtn.textContent = `Terdeteksi: ${selectedType} (+${data.points} GreenScore)`;
           } else {
-            if (badge) badge.textContent = 'Terdeteksi: Plastik PET';
+            if (badge) badge.textContent = `Terdeteksi: ${selectedType}`;
             captureBtn.textContent = 'Foto tersimpan! (Masuk untuk simpan GreenScore)';
           }
         } catch {
