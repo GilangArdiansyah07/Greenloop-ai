@@ -65,7 +65,40 @@
     } else {
       frame.classList.remove('max-w-[430px]');
     }
-    renderNav();
+    async function downloadReportCsv() {
+    try {
+      const [dashRes, actRes] = await Promise.all([fetch('/api/dashboard'), fetch('/api/activities')]);
+      const dash = await dashRes.json();
+      const act = await actRes.json();
+      const rows = [
+        ['Metrik', 'Nilai'],
+        ['Total Sampah Terdaur Ulang (kg)', dash.totalRecycledKg ?? 0],
+        ['Total CO2 Terselamatkan (kg)', dash.totalCo2SavedKg ?? 0],
+        ['Pengguna Aktif', dash.activeUsers ?? 0],
+        ['Listing Marketplace', dash.marketplaceListings ?? 0],
+        ['Smart Bins Online', dash.smartBinsOnline ?? 0],
+        [],
+        ['Aktivitas', 'Tipe', 'Poin', 'CO2 (kg)', 'Tanggal']
+      ];
+      (act.items || []).forEach((item) => {
+        rows.push([item.title, item.type, item.points, item.co2SavedKg, item.createdAt]);
+      });
+      const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `greenloop-laporan-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      alert('Gagal mengunduh laporan.');
+    }
+  }
+
+  renderNav();
   }
 
   frame.addEventListener('load', () => {
@@ -217,6 +250,11 @@
           loadScreen('greenloop_ai_beranda_apk');
           return;
         }
+        if (text.includes('unduh') || text.includes('download') || text.includes('export')) {
+          e.preventDefault();
+          downloadReportCsv();
+          return;
+        }
         const map = {
           'ringkasan': 'greenloop_ai_smart_city_waste_dashboard_web',
           'smart city': 'greenloop_ai_smart_city_waste_dashboard_web',
@@ -363,6 +401,39 @@
       authError.classList.remove('hidden');
     }
   });
+
+  async function downloadReportCsv() {
+    try {
+      const [dashRes, actRes] = await Promise.all([fetch('/api/dashboard'), fetch('/api/activities')]);
+      const dash = await dashRes.json();
+      const act = await actRes.json();
+      const rows = [
+        ['Metrik', 'Nilai'],
+        ['Total Sampah Terdaur Ulang (kg)', dash.totalRecycledKg ?? 0],
+        ['Total CO2 Terselamatkan (kg)', dash.totalCo2SavedKg ?? 0],
+        ['Pengguna Aktif', dash.activeUsers ?? 0],
+        ['Listing Marketplace', dash.marketplaceListings ?? 0],
+        ['Smart Bins Online', dash.smartBinsOnline ?? 0],
+        [],
+        ['Aktivitas', 'Tipe', 'Poin', 'CO2 (kg)', 'Tanggal']
+      ];
+      (act.items || []).forEach((item) => {
+        rows.push([item.title, item.type, item.points, item.co2SavedKg, item.createdAt]);
+      });
+      const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `greenloop-laporan-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      alert('Gagal mengunduh laporan.');
+    }
+  }
 
   renderNav();
   refreshSession();
