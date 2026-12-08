@@ -509,19 +509,21 @@
         }
         if (text.includes('tukar') && (currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web')) {
           e.preventDefault();
-          const cardTitle = target.closest('div')?.parentElement?.querySelector('h2, h3, h4, p')?.textContent?.trim() || 'Reward GreenScore';
+          const row = target.parentElement;
+          const cardTitle = row?.querySelector('h2, h3, h4, p, span')?.textContent?.trim() || 'Reward GreenScore';
           const savedPayout = localStorage.getItem('greenloop_payout_method') || '';
+          const userPts = currentUser ? currentUser.greenScore : 0;
           showActionModal({
-            title: 'Verifikasi Penukaran Poin',
+            title: 'Konfirmasi Penukaran Poin',
             message: savedPayout
-              ? `Penukaran "${cardTitle}"\nMetode Pencairan tersimpan: ${savedPayout}\nKonfirmasi atau ubah tujuan pencairan:`
-              : `Penukaran "${cardTitle}"\nAtur Metode Pencairan Insentif terlebih dahulu (Nomor E-Wallet / Rekening):`,
-            withInput: true,
-            placeholder: savedPayout || 'Contoh: 08123456789 (GoPay/OVO/DANA)',
+              ? `Hadiah: ${cardTitle}\nPoin Anda saat ini: ${userPts.toLocaleString('id-ID')} Poin\nTujuan Pencairan: ${savedPayout}`
+              : `Hadiah: ${cardTitle}\nPoin Anda saat ini: ${userPts.toLocaleString('id-ID')} Poin\nMasukkan tujuan pencairan (E-Wallet / Rekening):`,
+            withInput: !savedPayout,
+            placeholder: 'Contoh: GoPay - 08123456789',
             confirmText: 'Konfirmasi Penukaran',
             onConfirm: (val, showStatus) => {
-              const finalDest = val || savedPayout;
-              if (!finalDest) return showStatus('Harap isi nomor HP / E-Wallet terlebih dahulu.');
+              const finalDest = savedPayout || val;
+              if (!finalDest) return showStatus('Harap isi tujuan pencairan terlebih dahulu.');
               localStorage.setItem('greenloop_payout_method', finalDest);
               target.textContent = 'Penukaran Berhasil ✓';
               target.disabled = true;
@@ -539,10 +541,9 @@
                 refreshLiveStats();
                 refreshSession();
               }).catch(() => {});
-              showStatus(`Penukaran ke ${finalDest} berhasil dicatat! Cek di menu Aktivitas & Notifikasi.`);
+              showStatus(`Penukaran "${cardTitle}" ke ${finalDest} berhasil diproses! Cek di Aktivitas & Notifikasi.`);
             }
           });
-          if (savedPayout) infoInput.value = savedPayout;
           return;
         }
         if (text.includes('mulai belajar') || text.includes('pelajari') || text.includes('kuis')) {
