@@ -160,6 +160,49 @@
     });
   });
 
+  const sellModal = document.getElementById('sell-modal');
+  const closeSellBtn = document.getElementById('close-sell-btn');
+  const sellForm = document.getElementById('sell-form');
+  const sellStatus = document.getElementById('sell-status');
+
+  function openSellModal() {
+    sellStatus.classList.add('hidden');
+    sellModal.classList.remove('hidden');
+  }
+
+  closeSellBtn.addEventListener('click', () => sellModal.classList.add('hidden'));
+  sellForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = document.getElementById('sell-title').value.trim();
+    const category = document.getElementById('sell-category').value;
+    const weightKg = Number(document.getElementById('sell-weight').value);
+    const pricePerKg = Number(document.getElementById('sell-price').value);
+    const location = document.getElementById('sell-location').value.trim();
+
+    try {
+      const res = await fetch('/api/marketplace', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, category, weightKg, pricePerKg, location })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        sellStatus.textContent = data.error || 'Silakan masuk terlebih dahulu untuk menawarkan material.';
+        sellStatus.className = 'text-xs font-medium text-red-600';
+      } else {
+        sellStatus.textContent = `Berhasil! "${title}" (${weightKg} kg) telah dipasang di Waste Marketplace.`;
+        sellStatus.className = 'text-xs font-medium text-green-700';
+        sellForm.reset();
+        refreshLiveStats();
+      }
+      sellStatus.classList.remove('hidden');
+    } catch {
+      sellStatus.textContent = 'Gagal terhubung ke server.';
+      sellStatus.className = 'text-xs font-medium text-red-600';
+      sellStatus.classList.remove('hidden');
+    }
+  });
+
   renderNav();
   }
 
@@ -387,6 +430,11 @@
         if (text.includes('tandai') && text.includes('baca')) {
           e.preventDefault();
           fetch('/api/notifications/read', { method: 'POST' });
+          return;
+        }
+        if (text.includes('tawarkan') || text.includes('jual')) {
+          e.preventDefault();
+          openSellModal();
           return;
         }
         if (text.includes('pesan') || text.includes('beli') || text.includes('order')) {
@@ -683,6 +731,49 @@
       bar.textContent = '';
     }
   }
+
+  const sellModal = document.getElementById('sell-modal');
+  const closeSellBtn = document.getElementById('close-sell-btn');
+  const sellForm = document.getElementById('sell-form');
+  const sellStatus = document.getElementById('sell-status');
+
+  function openSellModal() {
+    sellStatus.classList.add('hidden');
+    sellModal.classList.remove('hidden');
+  }
+
+  closeSellBtn.addEventListener('click', () => sellModal.classList.add('hidden'));
+  sellForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = document.getElementById('sell-title').value.trim();
+    const category = document.getElementById('sell-category').value;
+    const weightKg = Number(document.getElementById('sell-weight').value);
+    const pricePerKg = Number(document.getElementById('sell-price').value);
+    const location = document.getElementById('sell-location').value.trim();
+
+    try {
+      const res = await fetch('/api/marketplace', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, category, weightKg, pricePerKg, location })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        sellStatus.textContent = data.error || 'Silakan masuk terlebih dahulu untuk menawarkan material.';
+        sellStatus.className = 'text-xs font-medium text-red-600';
+      } else {
+        sellStatus.textContent = `Berhasil! "${title}" (${weightKg} kg) telah dipasang di Waste Marketplace.`;
+        sellStatus.className = 'text-xs font-medium text-green-700';
+        sellForm.reset();
+        refreshLiveStats();
+      }
+      sellStatus.classList.remove('hidden');
+    } catch {
+      sellStatus.textContent = 'Gagal terhubung ke server.';
+      sellStatus.className = 'text-xs font-medium text-red-600';
+      sellStatus.classList.remove('hidden');
+    }
+  });
 
   renderNav();
   refreshSession();

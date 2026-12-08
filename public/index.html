@@ -164,6 +164,55 @@
     </div>
   </div>
 
+  <!-- Sell Material Modal -->
+  <div id="sell-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sell-modal-title">
+    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="sell-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Tawarkan Material</h2>
+        <button id="close-sell-btn" type="button" aria-label="Tutup modal tawarkan material" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+      </div>
+      <form id="sell-form" class="space-y-3">
+        <div>
+          <label for="sell-title" class="block text-xs font-medium mb-1">Nama Material</label>
+          <input id="sell-title" type="text" required placeholder="Contoh: Botol PET Bening Bersih" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="sell-category" class="block text-xs font-medium mb-1">Kategori</label>
+            <select id="sell-category" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
+              <option value="Plastik">Plastik</option>
+              <option value="Kertas">Kertas</option>
+              <option value="Logam">Logam</option>
+              <option value="Kaca">Kaca</option>
+            </select>
+          </div>
+          <div>
+            <label for="sell-weight" class="block text-xs font-medium mb-1">Berat (kg)</label>
+            <input id="sell-weight" type="number" min="1" value="5" required class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="sell-price" class="block text-xs font-medium mb-1">Harga / kg (Rp)</label>
+            <input id="sell-price" type="number" min="500" value="4500" required class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          </div>
+          <div>
+            <label for="sell-location" class="block text-xs font-medium mb-1">Lokasi</label>
+            <input id="sell-location" type="text" required placeholder="Jakarta Selatan" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          </div>
+        </div>
+        <div>
+          <label for="sell-photo" class="block text-xs font-medium mb-1">Foto Material</label>
+          <input id="sell-photo" type="file" accept="image/*" class="w-full text-xs" />
+        </div>
+        <p id="sell-status" class="hidden text-xs font-medium"></p>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
+          Pasang di Marketplace
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="/assets/app.js"></script>
 </body>
 </html>
