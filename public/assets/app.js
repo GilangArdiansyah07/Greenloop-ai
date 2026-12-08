@@ -255,6 +255,21 @@
           downloadReportCsv();
           return;
         }
+        if (text.includes('keluar') || text.includes('logout')) {
+          e.preventDefault();
+          fetch('/api/auth/logout', { method: 'POST' }).then(() => refreshSession());
+          return;
+        }
+        if (text === 'masuk' || text === 'login') {
+          e.preventDefault();
+          openAuthModal();
+          return;
+        }
+        if (text.includes('tandai') && text.includes('baca')) {
+          e.preventDefault();
+          fetch('/api/notifications/read', { method: 'POST' });
+          return;
+        }
         const map = {
           'ringkasan': 'greenloop_ai_smart_city_waste_dashboard_web',
           'smart city': 'greenloop_ai_smart_city_waste_dashboard_web',
@@ -270,7 +285,9 @@
           'aktivitas': 'greenloop_ai_aktivitas_apk',
           'notifikasi': 'greenloop_ai_notifikasi_apk',
           'akun': 'greenloop_ai_akun_apk',
-          'detail artikel': 'greenloop_ai_detail_artikel_web'
+          'detail artikel': 'greenloop_ai_detail_artikel_web',
+          'baca selengkapnya': 'greenloop_ai_detail_artikel_web',
+          'baca artikel': 'greenloop_ai_detail_artikel_web'
         };
         for (const [key, screenId] of Object.entries(map)) {
           if (text.includes(key)) {
