@@ -445,9 +445,20 @@
         }
         if (text.includes('tukar')) {
           e.preventDefault();
+          const cardTitle = target.closest('div')?.parentElement?.querySelector('h2, h3, h4, p')?.textContent?.trim() || 'Reward GreenScore';
           target.textContent = 'Penukaran Diproses ✓';
           target.disabled = true;
           target.classList.add('opacity-80');
+          fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              item: `Tukar Poin: ${cardTitle}`,
+              qty: 1,
+              address: 'Akun GreenLoop',
+              payment: 'Tukar GreenScore'
+            })
+          }).then(() => refreshLiveStats()).catch(() => {});
           return;
         }
         if (text.includes('mulai belajar') || text.includes('pelajari') || text.includes('kuis')) {
