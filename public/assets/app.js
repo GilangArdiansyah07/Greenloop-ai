@@ -219,6 +219,9 @@
     if (currentScreen === 'greenloop_ai_aktivitas_apk') {
       renderLiveActivities();
     }
+    if (currentScreen === 'greenloop_ai_notifikasi_apk') {
+      renderLiveNotifications();
+    }
     if (currentScreen === 'greenloop_ai_waste_marketplace_web' || currentScreen === 'greenloop_ai_waste_marketplace_apk') {
       renderLiveMarketplace();
     }
@@ -446,7 +449,9 @@
         if (text.includes('tukar') && (currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web')) {
           e.preventDefault();
           const cardTitle = target.closest('div')?.parentElement?.querySelector('h2, h3, h4, p')?.textContent?.trim() || 'Reward GreenScore';
-          target.textContent = 'Penukaran Diproses ✓';
+          const destination = window.prompt(`Verifikasi Penukaran "${cardTitle}"\nMasukkan Nomor HP / E-Wallet atau Alamat tujuan:`);
+          if (!destination || !destination.trim()) return;
+          target.textContent = 'Penukaran Berhasil ✓';
           target.disabled = true;
           target.classList.add('opacity-80');
           fetch('/api/orders', {
@@ -455,7 +460,7 @@
             body: JSON.stringify({
               item: `Tukar Poin: ${cardTitle}`,
               qty: 1,
-              address: 'Akun GreenLoop',
+              address: destination.trim(),
               payment: 'Tukar GreenScore'
             })
           }).then(() => refreshLiveStats()).catch(() => {});
@@ -793,6 +798,34 @@
         grid.appendChild(card);
       });
       section.appendChild(grid);
+      main.prepend(section);
+    } catch {
+      // Ignore
+    }
+  }
+
+  async function renderLiveNotifications() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+      const res = await fetch('/api/notifications');
+      const data = await res.json();
+      const items = data.items || [];
+      if (!items.length) return;
+
+      const main = doc.querySelector('main') || doc.body;
+      const section = doc.createElement('section');
+      section.className = 'px-4 pt-3 pb-2 space-y-2';
+      section.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-wider text-[#00450D]">Notifikasi Terbaru (Live)</h3>`;
+      items.slice(0, 5).forEach((item) => {
+        const card = doc.createElement('div');
+        card.className = 'p-3 rounded-xl bg-white border border-[#C0C9BB] shadow-sm';
+        card.innerHTML = `
+          <p class="text-sm font-semibold text-[#191D17]">${item.title}</p>
+          <p class="text-xs text-[#41493E] mt-0.5">${item.message}</p>
+        `;
+        section.appendChild(card);
+      });
       main.prepend(section);
     } catch {
       // Ignore
