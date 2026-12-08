@@ -536,6 +536,20 @@
     });
   });
 
+  async function refreshLiveStats() {
+    const bar = document.getElementById('live-sync-bar');
+    if (!bar) return;
+    try {
+      const [dashRes, actRes] = await Promise.all([fetch('/api/dashboard'), fetch('/api/activities')]);
+      const dash = await dashRes.json();
+      const act = await actRes.json();
+      bar.textContent = `Live Sync: ${dash.totalRecycledKg ?? 0} kg Daur Ulang • ${dash.totalCo2SavedKg ?? 0} kg CO₂ • ${(act.items || []).length} Aktivitas`;
+    } catch {
+      bar.textContent = '';
+    }
+  }
+
   renderNav();
   refreshSession();
+  refreshLiveStats();
 })();
