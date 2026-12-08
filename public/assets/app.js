@@ -205,6 +205,40 @@
     }
   });
 
+  const infoModal = document.getElementById('info-modal');
+  const infoTitle = document.getElementById('info-modal-title');
+  const infoMessage = document.getElementById('info-modal-message');
+  const infoInput = document.getElementById('info-modal-input');
+  const infoStatus = document.getElementById('info-modal-status');
+  const infoConfirmBtn = document.getElementById('info-confirm-btn');
+  const infoCancelBtn = document.getElementById('info-cancel-btn');
+  const closeInfoBtn = document.getElementById('close-info-btn');
+  let infoConfirmHandler = null;
+
+  function showActionModal({ title, message, withInput = false, placeholder = '', confirmText = 'Simpan', onConfirm = null }) {
+    infoTitle.textContent = title;
+    infoMessage.textContent = message;
+    infoStatus.classList.add('hidden');
+    infoInput.value = '';
+    infoInput.placeholder = placeholder;
+    infoInput.classList.toggle('hidden', !withInput);
+    infoConfirmBtn.textContent = confirmText;
+    infoConfirmBtn.classList.toggle('hidden', !onConfirm);
+    infoConfirmHandler = onConfirm;
+    infoModal.classList.remove('hidden');
+  }
+
+  closeInfoBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+  infoCancelBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+  infoConfirmBtn.addEventListener('click', () => {
+    if (infoConfirmHandler) {
+      infoConfirmHandler(infoInput.value.trim(), (msg) => {
+        infoStatus.textContent = msg;
+        infoStatus.classList.remove('hidden');
+      });
+    }
+  });
+
   renderNav();
   }
 
@@ -449,21 +483,30 @@
         if (text.includes('tukar') && (currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web')) {
           e.preventDefault();
           const cardTitle = target.closest('div')?.parentElement?.querySelector('h2, h3, h4, p')?.textContent?.trim() || 'Reward GreenScore';
-          const destination = window.prompt(`Verifikasi Penukaran "${cardTitle}"\nMasukkan Nomor HP / E-Wallet atau Alamat tujuan:`);
-          if (!destination || !destination.trim()) return;
-          target.textContent = 'Penukaran Berhasil ✓';
-          target.disabled = true;
-          target.classList.add('opacity-80');
-          fetch('/api/orders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              item: `Tukar Poin: ${cardTitle}`,
-              qty: 1,
-              address: destination.trim(),
-              payment: 'Tukar GreenScore'
-            })
-          }).then(() => refreshLiveStats()).catch(() => {});
+          showActionModal({
+            title: 'Verifikasi Penukaran Poin',
+            message: `Penukaran "${cardTitle}"\nMasukkan Nomor HP / E-Wallet atau Alamat tujuan:`,
+            withInput: true,
+            placeholder: 'Contoh: 08123456789 (GoPay/OVO/DANA)',
+            confirmText: 'Konfirmasi Penukaran',
+            onConfirm: (val, showStatus) => {
+              if (!val) return showStatus('Harap isi nomor HP / E-Wallet terlebih dahulu.');
+              target.textContent = 'Penukaran Berhasil ✓';
+              target.disabled = true;
+              target.classList.add('opacity-80');
+              fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  item: `Tukar Poin: ${cardTitle}`,
+                  qty: 1,
+                  address: val,
+                  payment: 'Tukar GreenScore'
+                })
+              }).then(() => refreshLiveStats()).catch(() => {});
+              showStatus('Penukaran berhasil dicatat! Cek di menu Aktivitas & Notifikasi.');
+            }
+          });
           return;
         }
         if (text.includes('mulai belajar') || text.includes('pelajari') || text.includes('kuis')) {
@@ -487,15 +530,25 @@
         }
         if (text.includes('bank sampah mitra')) {
           e.preventDefault();
-          alert('Bank Sampah Mitra Aktif:\nBank Sampah Melati Kedaton\nJl. Teuku Umar No. 12 • Jam Operasional: 08:00 - 17:00 WIB');
+          showActionModal({
+            title: 'Bank Sampah Mitra Aktif',
+            message: 'Bank Sampah Melati Kedaton\nJl. Teuku Umar No. 12\nJam Operasional: 08:00 - 17:00 WIB'
+          });
           return;
         }
         if (text.includes('metode pencairan')) {
           e.preventDefault();
-          const acc = window.prompt('Masukkan nomor E-Wallet (GoPay/OVO/DANA) atau Rekening untuk pencairan insentif:');
-          if (acc && acc.trim()) {
-            alert(`Metode pencairan "${acc.trim()}" berhasil disimpan!`);
-          }
+          showActionModal({
+            title: 'Metode Pencairan Insentif',
+            message: 'Masukkan nomor E-Wallet (GoPay/OVO/DANA) atau Rekening Bank:',
+            withInput: true,
+            placeholder: 'Contoh: 08123456789 (DANA)',
+            confirmText: 'Simpan Metode',
+            onConfirm: (val, showStatus) => {
+              if (!val) return showStatus('Harap masukkan nomor E-Wallet atau Rekening.');
+              showStatus(`Metode pencairan "${val}" berhasil disimpan!`);
+            }
+          });
           return;
         }
         if (text.includes('pusat bantuan')) {
@@ -939,6 +992,40 @@
       sellStatus.textContent = 'Gagal terhubung ke server.';
       sellStatus.className = 'text-xs font-medium text-red-600';
       sellStatus.classList.remove('hidden');
+    }
+  });
+
+  const infoModal = document.getElementById('info-modal');
+  const infoTitle = document.getElementById('info-modal-title');
+  const infoMessage = document.getElementById('info-modal-message');
+  const infoInput = document.getElementById('info-modal-input');
+  const infoStatus = document.getElementById('info-modal-status');
+  const infoConfirmBtn = document.getElementById('info-confirm-btn');
+  const infoCancelBtn = document.getElementById('info-cancel-btn');
+  const closeInfoBtn = document.getElementById('close-info-btn');
+  let infoConfirmHandler = null;
+
+  function showActionModal({ title, message, withInput = false, placeholder = '', confirmText = 'Simpan', onConfirm = null }) {
+    infoTitle.textContent = title;
+    infoMessage.textContent = message;
+    infoStatus.classList.add('hidden');
+    infoInput.value = '';
+    infoInput.placeholder = placeholder;
+    infoInput.classList.toggle('hidden', !withInput);
+    infoConfirmBtn.textContent = confirmText;
+    infoConfirmBtn.classList.toggle('hidden', !onConfirm);
+    infoConfirmHandler = onConfirm;
+    infoModal.classList.remove('hidden');
+  }
+
+  closeInfoBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+  infoCancelBtn.addEventListener('click', () => infoModal.classList.add('hidden'));
+  infoConfirmBtn.addEventListener('click', () => {
+    if (infoConfirmHandler) {
+      infoConfirmHandler(infoInput.value.trim(), (msg) => {
+        infoStatus.textContent = msg;
+        infoStatus.classList.remove('hidden');
+      });
     }
   });
 
