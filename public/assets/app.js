@@ -291,6 +291,9 @@
     if (currentScreen === 'greenloop_ai_ai_waste_to_wealth_apk' || currentScreen === 'greenloop_ai_ai_waste_to_wealth_web') {
       initWasteToWealth();
     }
+    if (currentScreen === 'greenloop_ai_ai_eco_learning_apk') {
+      initEcoLearning();
+    }
     if (currentScreen === 'greenloop_ai_waste_marketplace_web' || currentScreen === 'greenloop_ai_waste_marketplace_apk') {
       renderLiveMarketplace();
     }
@@ -1043,6 +1046,52 @@
       });
       section.appendChild(grid);
       main.prepend(section);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function initEcoLearning() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body || doc.getElementById('eco-guide-box')) return;
+
+      const guides = [
+        {
+          title: 'Bab 1: Panduan Pilah Plastik (PET, HDPE, PP)',
+          body: '1. Kosongkan isi botol/wadah.\n2. Bilas ringan dan keringkan agar tidak berbau.\n3. Lepas label jika memungkinkan, lalu tekan botol agar hemat tempat.\nNilai jual tinggi: Botol PET bening bersih.'
+        },
+        {
+          title: 'Bab 2: Panduan Pilah Kertas & Kardus',
+          body: '1. Pastikan kertas/kardus kering dan tidak terkena minyak atau makanan.\n2. Lipat kardus hingga rata dan ikat rapi.\n3. Pisahkan dari plastik/lakban berlebih.'
+        },
+        {
+          title: 'Bab 3: Panduan Pilah Logam & Botol Kaca',
+          body: '1. Kaleng minuman aluminium dibilas lalu dipress.\n2. Botol kaca dipisahkan berdasarkan warna (bening/hijau/cokelat) dan dijaga agar tidak pecah.'
+        },
+        {
+          title: 'Bab 4: Cara Jual & Dapatkan GreenScore',
+          body: '1. Scan sampah lewat menu Scan Kamera / Galeri.\n2. Cek estimasi harga di AI Waste-to-Wealth.\n3. Klik Jual ke Marketplace untuk memasang penawaran dan otomatis mendapatkan +25 GreenScore.'
+        }
+      ];
+
+      const main = doc.querySelector('main') || doc.body;
+      const box = doc.createElement('section');
+      box.id = 'eco-guide-box';
+      box.className = 'p-4 mx-4 my-3 rounded-2xl bg-white border border-[#C0C9BB] shadow-sm space-y-2.5';
+      box.innerHTML = `<h3 class="text-sm font-bold text-[#00450D]">Buku Panduan GreenLoop AI</h3>`;
+
+      guides.forEach((g) => {
+        const details = doc.createElement('details');
+        details.className = 'rounded-xl border border-[#C0C9BB]/70 bg-[#F7FBF1] p-3';
+        details.innerHTML = `
+          <summary class="text-xs font-bold text-[#191D17] cursor-pointer">${g.title}</summary>
+          <p class="mt-2 text-xs text-[#41493E] whitespace-pre-line leading-relaxed">${g.body}</p>
+        `;
+        box.appendChild(details);
+      });
+
+      main.prepend(box);
     } catch {
       // Ignore
     }
