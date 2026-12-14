@@ -355,8 +355,9 @@
       video.className = 'w-full h-full object-cover absolute inset-0 rounded-xl';
       targetImg.replaceWith(video);
 
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' } },
+      let currentFacing = 'environment';
+      let stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: currentFacing } },
         audio: false
       });
       video.srcObject = stream;
@@ -473,6 +474,19 @@
         fixedBar.querySelector('#gl-shutter-btn').addEventListener('click', handleCapture);
         fixedBar.querySelector('#gl-galeri-btn').addEventListener('click', () => fileInput.click());
         fixedBar.querySelector('#gl-galeri-tab').addEventListener('click', () => fileInput.click());
+        fixedBar.querySelector('#gl-flip-btn').addEventListener('click', async () => {
+          currentFacing = currentFacing === 'environment' ? 'user' : 'environment';
+          try {
+            stream.getTracks().forEach((t) => t.stop());
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: currentFacing } },
+              audio: false
+            });
+            video.srcObject = stream;
+          } catch {
+            // Kamera depan/belakang tidak tersedia
+          }
+        });
       }
 
       const fileInput = doc.createElement('input');
