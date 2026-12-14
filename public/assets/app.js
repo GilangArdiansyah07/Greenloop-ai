@@ -316,6 +316,17 @@
       container.style.maxHeight = '30vh';
       if (doc.body) {
         doc.body.classList.add('text-xs');
+        doc.body.style.height = '100dvh';
+        doc.body.style.maxHeight = '100dvh';
+        doc.body.style.overflow = 'hidden';
+        doc.body.style.display = 'flex';
+        doc.body.style.flexDirection = 'column';
+      }
+      const mainEl = doc.querySelector('main');
+      if (mainEl) {
+        mainEl.style.flex = '1';
+        mainEl.style.minHeight = '0';
+        mainEl.style.overflow = 'hidden';
       }
       const video = doc.createElement('video');
       video.setAttribute('autoplay', '');
