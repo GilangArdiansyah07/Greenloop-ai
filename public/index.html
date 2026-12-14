@@ -40,14 +40,14 @@
 <body
   class="bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface min-h-screen flex flex-col">
   <!-- Main Viewport -->
-  <main class="flex-1 flex flex-col items-center justify-start p-2 sm:p-4">
+  <main class="flex-1 flex flex-col items-center justify-start p-0 sm:p-4">
     <div id="loading-indicator" class="hidden text-sm text-light-on-surface-variant py-6" role="status"
       aria-live="polite">
       Memuat halaman...
     </div>
     <div id="frame-wrapper" class="w-full flex-1 flex justify-center">
       <iframe id="stitch-frame" title="Tampilan GreenLoop AI"
-        class="w-full min-h-[calc(100vh-16px)] rounded-xl border border-light-outline-variant/60 dark:border-white/10 bg-white shadow-sm transition-all"
+        class="w-full h-[100dvh] sm:h-auto sm:min-h-[calc(100vh-16px)] rounded-none sm:rounded-xl border-0 sm:border border-light-outline-variant/60 dark:border-white/10 bg-white shadow-sm transition-all"
         src="/pages/greenloop_ai_beranda_apk.html"></iframe>
     </div>
   </main>
