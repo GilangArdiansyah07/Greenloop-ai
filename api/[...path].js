@@ -93,6 +93,10 @@ module.exports = async function handler(req, res) {
         status: 'available'
       };
       db.marketplace.unshift(item);
+      const sellerUser = db.users.find((u) => u.id === session.id);
+      if (sellerUser) {
+        sellerUser.greenScore = (sellerUser.greenScore || 0) + 25;
+      }
       writeDb(db);
       return sendJson(res, 201, { item });
     } catch {

@@ -371,27 +371,11 @@
 
         const typeSel = overlay.querySelector('#gl-res-type');
         const statusP = overlay.querySelector('#gl-res-status');
-        const submitScan = async () => {
-          try {
-            const res = await fetch('/api/scan', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ wasteType: typeSel.value, weightKg: 1 })
-            });
-            if (res.ok) {
-              const data = await res.json();
-              statusP.textContent = `Berhasil! ${typeSel.value} tercatat (+${data.points} GreenScore).`;
-              refreshSession();
-              refreshLiveStats();
-            } else {
-              statusP.textContent = `Terdeteksi: ${typeSel.value} (Masuk untuk simpan GreenScore).`;
-            }
-          } catch {
-            statusP.textContent = `Terdeteksi: ${typeSel.value}`;
-          }
+        const updateScanText = () => {
+          statusP.textContent = `Terdeteksi: ${typeSel.value}. Jual ke Marketplace untuk mendapatkan +25 GreenScore.`;
         };
-        submitScan();
-        typeSel.onchange = submitScan;
+        updateScanText();
+        typeSel.onchange = updateScanText;
 
         overlay.querySelector('#gl-rescan-x').onclick = () => overlay.remove();
         overlay.querySelector('#gl-res-again').onclick = () => overlay.remove();
@@ -410,6 +394,21 @@
         reader.onload = (ev) => showScanResult(ev.target.result);
         reader.readAsDataURL(file);
       };
+
+      if (fixedBar) {
+        fixedBar.querySelector('#gl-shutter-btn').onclick = () => {
+          const vid = doc.querySelector('video');
+          if (vid && vid.videoWidth > 0) {
+            const canvas = doc.createElement('canvas');
+            canvas.width = vid.videoWidth;
+            canvas.height = vid.videoHeight;
+            canvas.getContext('2d').drawImage(vid, 0, 0, canvas.width, canvas.height);
+            showScanResult(canvas.toDataURL('image/jpeg', 0.85));
+          } else {
+            fileInput.click();
+          }
+        };
+      }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
       const targetImg = doc.querySelector('img');
