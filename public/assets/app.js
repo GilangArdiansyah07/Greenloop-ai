@@ -305,7 +305,21 @@
   async function initCameraScanner() {
     try {
       const doc = frame.contentDocument;
-      if (!doc || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      if (!doc || !doc.body) return;
+
+      if (!doc.getElementById('gl-fixed-scan-bar')) {
+        const fixedBar = doc.createElement('div');
+        fixedBar.id = 'gl-fixed-scan-bar';
+        fixedBar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(16,20,15,0.95);padding:10px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.12);';
+        fixedBar.innerHTML = `
+          <button type="button" id="gl-galeri-btn" style="padding:8px 14px;border-radius:12px;background:rgba(255,255,255,0.12);color:#fff;font-size:12px;font-weight:600;">Galeri</button>
+          <button type="button" id="gl-shutter-btn" aria-label="Ambil Foto" style="width:56px;height:56px;border-radius:9999px;background:#91D78A;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.4);"></button>
+          <span style="width:64px;text-align:right;color:#91D78A;font-size:11px;font-weight:600;">Scan AI</span>
+        `;
+        doc.body.appendChild(fixedBar);
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
       const targetImg = doc.querySelector('img');
       if (!targetImg || !targetImg.parentElement) return;
 
@@ -448,16 +462,11 @@
       if (shutterBtn) {
         shutterBtn.addEventListener('click', handleCapture);
       }
-      const fixedBar = doc.createElement('div');
-      fixedBar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(16,20,15,0.95);padding:10px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.12);';
-      fixedBar.innerHTML = `
-        <button type="button" id="gl-galeri-btn" style="padding:8px 14px;border-radius:12px;background:rgba(255,255,255,0.12);color:#fff;font-size:12px;font-weight:600;">Galeri</button>
-        <button type="button" id="gl-shutter-btn" aria-label="Ambil Foto" style="width:56px;height:56px;border-radius:9999px;background:#91D78A;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.4);"></button>
-        <span style="width:64px;text-align:right;color:#91D78A;font-size:11px;font-weight:600;">Scan AI</span>
-      `;
-      doc.body.appendChild(fixedBar);
-      fixedBar.querySelector('#gl-shutter-btn').addEventListener('click', handleCapture);
-      fixedBar.querySelector('#gl-galeri-btn').addEventListener('click', () => fileInput.click());
+      const fixedBar = doc.getElementById('gl-fixed-scan-bar');
+      if (fixedBar) {
+        fixedBar.querySelector('#gl-shutter-btn').addEventListener('click', handleCapture);
+        fixedBar.querySelector('#gl-galeri-btn').addEventListener('click', () => fileInput.click());
+      }
 
       const fileInput = doc.createElement('input');
       fileInput.type = 'file';
