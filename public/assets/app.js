@@ -1069,14 +1069,14 @@
           el.onclick = (e) => {
             e.preventDefault();
             e.stopPropagation();
-            frame.src = '/pages/greenloop_ai_buku_panduan_apk.html#plastik-pet';
+            frame.src = '/pages/greenloop_ai_materi_pet_apk.html';
           };
         } else if (txt.includes('kompos organik rumah tangga') && el.tagName !== 'BODY' && el.children.length <= 3) {
           el.style.cursor = 'pointer';
           el.onclick = (e) => {
             e.preventDefault();
             e.stopPropagation();
-            frame.src = '/pages/greenloop_ai_buku_panduan_apk.html#kompos-organik';
+            frame.src = '/pages/greenloop_ai_materi_kompos_apk.html';
           };
         }
       });
