@@ -640,7 +640,8 @@
     });
   }
 
-  function openAuthModal() {
+  function openAuthModal(required = false) {
+    closeAuthBtn.classList.toggle('hidden', required);
     authModal.classList.remove('hidden');
     authError.classList.add('hidden');
   }
@@ -688,7 +689,8 @@
             Masuk / Daftar
           </button>
         `;
-        document.getElementById('open-auth-btn').addEventListener('click', openAuthModal);
+        document.getElementById('open-auth-btn').addEventListener('click', () => openAuthModal(true));
+        openAuthModal(true);
       }
     } catch {
       // Keep default button

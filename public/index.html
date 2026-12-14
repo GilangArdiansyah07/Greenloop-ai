@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,10 +36,13 @@
     };
   </script>
 </head>
-<body class="bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface min-h-screen flex flex-col">
+
+<body
+  class="bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface min-h-screen flex flex-col">
   <!-- Main Viewport -->
   <main class="flex-1 flex flex-col items-center justify-start p-2 sm:p-4">
-    <div id="loading-indicator" class="hidden text-sm text-light-on-surface-variant py-6" role="status" aria-live="polite">
+    <div id="loading-indicator" class="hidden text-sm text-light-on-surface-variant py-6" role="status"
+      aria-live="polite">
       Memuat halaman...
     </div>
     <div id="frame-wrapper" class="w-full flex-1 flex justify-center">
@@ -49,36 +53,47 @@
   </main>
 
   <!-- Auth Modal -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-labelledby="auth-modal-title">
+    <div
+      class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="auth-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Masuk ke GreenLoop AI</h2>
-        <button id="close-auth-btn" type="button" aria-label="Tutup modal" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+        <h2 id="auth-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Masuk ke GreenLoop
+          AI</h2>
+        <button id="close-auth-btn" type="button" aria-label="Tutup modal"
+          class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
       </div>
 
       <div class="flex gap-2 mb-4">
-        <button id="tab-login" type="button" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-light-primary text-white">Masuk</button>
-        <button id="tab-register" type="button" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-light-surface-container text-light-on-surface">Daftar</button>
+        <button id="tab-login" type="button"
+          class="flex-1 py-2 text-xs font-semibold rounded-lg bg-light-primary text-white">Masuk</button>
+        <button id="tab-register" type="button"
+          class="flex-1 py-2 text-xs font-semibold rounded-lg bg-light-surface-container text-light-on-surface">Daftar</button>
       </div>
 
       <form id="auth-form" class="space-y-3">
         <div id="name-field" class="hidden">
           <label for="auth-name" class="block text-xs font-medium mb-1">Nama Lengkap</label>
-          <input id="auth-name" type="text" placeholder="Nama Anda" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="auth-name" type="text" placeholder="Nama Anda"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <div>
           <label for="auth-email" class="block text-xs font-medium mb-1">Email</label>
-          <input id="auth-email" type="email" required placeholder="nama@greenloop.id" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="auth-email" type="email" required placeholder="nama@greenloop.id"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <div>
           <label for="auth-password" class="block text-xs font-medium mb-1">Kata Sandi</label>
-          <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="auth-password" type="password" required minlength="6" placeholder="Minimal 6 karakter"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <p id="auth-error" class="hidden text-xs text-red-600 dark:text-red-400" role="alert"></p>
         <p class="text-[11px] text-light-on-surface-variant dark:text-gray-400">
-          Akun demo: <code>alya@greenloop.id</code> / <code>greenloop123</code> (atau klik tab <b>Daftar</b> untuk buat akun baru).
+          Akun demo: <code>alya@greenloop.id</code> / <code>greenloop123</code> (atau klik tab <b>Daftar</b> untuk buat
+          akun baru).
         </p>
-        <button id="auth-submit-btn" type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
+        <button id="auth-submit-btn" type="submit"
+          class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
           Masuk
         </button>
       </form>
@@ -86,35 +101,44 @@
   </div>
 
   <!-- Order Modal -->
-  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
-    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-labelledby="order-modal-title">
+    <div
+      class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="order-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Pemesanan Waste Marketplace</h2>
-        <button id="close-order-btn" type="button" aria-label="Tutup modal pemesanan" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+        <h2 id="order-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Pemesanan Waste
+          Marketplace</h2>
+        <button id="close-order-btn" type="button" aria-label="Tutup modal pemesanan"
+          class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
       </div>
       <form id="order-form" class="space-y-3">
         <div>
           <label for="order-item" class="block text-xs font-medium mb-1">Item / Material</label>
-          <input id="order-item" type="text" required readonly class="w-full rounded-lg border-light-outline-variant bg-gray-50 text-sm dark:bg-dark-background" />
+          <input id="order-item" type="text" required readonly
+            class="w-full rounded-lg border-light-outline-variant bg-gray-50 text-sm dark:bg-dark-background" />
         </div>
         <div>
           <label for="order-qty" class="block text-xs font-medium mb-1">Jumlah (kg)</label>
-          <input id="order-qty" type="number" min="1" value="5" required class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="order-qty" type="number" min="1" value="5" required
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <div>
           <label for="order-address" class="block text-xs font-medium mb-1">Alamat Pengiriman</label>
-          <input id="order-address" type="text" required placeholder="Jl. Merdeka No. 10, Jakarta" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="order-address" type="text" required placeholder="Jl. Merdeka No. 10, Jakarta"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <div>
           <label for="order-payment" class="block text-xs font-medium mb-1">Metode Pembayaran</label>
-          <select id="order-payment" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
+          <select id="order-payment"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
             <option value="Transfer Bank">Transfer Bank</option>
             <option value="E-Wallet">E-Wallet (QRIS / GoPay / OVO)</option>
             <option value="Tukar GreenScore">Tukar Poin GreenScore</option>
           </select>
         </div>
         <p id="order-success" class="hidden text-xs text-green-700 dark:text-green-400 font-medium"></p>
-        <button id="order-submit-btn" type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
+        <button id="order-submit-btn" type="submit"
+          class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
           Konfirmasi Pesanan
         </button>
       </form>
@@ -122,21 +146,27 @@
   </div>
 
   <!-- Sell Material Modal -->
-  <div id="sell-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sell-modal-title">
-    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
+  <div id="sell-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-labelledby="sell-modal-title">
+    <div
+      class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="sell-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Tawarkan Material</h2>
-        <button id="close-sell-btn" type="button" aria-label="Tutup modal tawarkan material" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+        <h2 id="sell-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Tawarkan Material
+        </h2>
+        <button id="close-sell-btn" type="button" aria-label="Tutup modal tawarkan material"
+          class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
       </div>
       <form id="sell-form" class="space-y-3">
         <div>
           <label for="sell-title" class="block text-xs font-medium mb-1">Nama Material</label>
-          <input id="sell-title" type="text" required placeholder="Contoh: Botol PET Bening Bersih" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="sell-title" type="text" required placeholder="Contoh: Botol PET Bening Bersih"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label for="sell-category" class="block text-xs font-medium mb-1">Kategori</label>
-            <select id="sell-category" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
+            <select id="sell-category"
+              class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
               <option value="Plastik">Plastik</option>
               <option value="Kertas">Kertas</option>
               <option value="Logam">Logam</option>
@@ -145,17 +175,20 @@
           </div>
           <div>
             <label for="sell-weight" class="block text-xs font-medium mb-1">Berat (kg)</label>
-            <input id="sell-weight" type="number" min="1" value="5" required class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+            <input id="sell-weight" type="number" min="1" value="5" required
+              class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label for="sell-price" class="block text-xs font-medium mb-1">Harga / kg (Rp)</label>
-            <input id="sell-price" type="number" min="500" value="4500" required class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+            <input id="sell-price" type="number" min="500" value="4500" required
+              class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
           </div>
           <div>
             <label for="sell-location" class="block text-xs font-medium mb-1">Lokasi</label>
-            <input id="sell-location" type="text" required placeholder="Jakarta Selatan" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+            <input id="sell-location" type="text" required placeholder="Jakarta Selatan"
+              class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
           </div>
         </div>
         <div>
@@ -163,7 +196,8 @@
           <input id="sell-photo" type="file" accept="image/*" class="w-full text-xs" />
         </div>
         <p id="sell-status" class="hidden text-xs font-medium"></p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
+        <button type="submit"
+          class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
           Pasang di Marketplace
         </button>
       </form>
@@ -171,33 +205,45 @@
   </div>
 
   <!-- Reusable GreenLoop Action Modal -->
-  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
-    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10 space-y-3">
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog"
+    aria-modal="true" aria-labelledby="info-modal-title">
+    <div
+      class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10 space-y-3">
       <div class="flex items-center justify-between">
         <h2 id="info-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Informasi</h2>
-        <button id="close-info-btn" type="button" aria-label="Tutup" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+        <button id="close-info-btn" type="button" aria-label="Tutup"
+          class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
       </div>
-      <p id="info-modal-message" class="text-sm text-light-on-surface-variant dark:text-gray-300 whitespace-pre-line"></p>
-      <input id="info-modal-input" type="text" class="hidden w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+      <p id="info-modal-message" class="text-sm text-light-on-surface-variant dark:text-gray-300 whitespace-pre-line">
+      </p>
+      <input id="info-modal-input" type="text"
+        class="hidden w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
       <p id="info-modal-status" class="hidden text-xs font-medium text-green-700 dark:text-green-400"></p>
       <div class="flex justify-end gap-2 pt-1">
-        <button id="info-cancel-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-light-surface-container text-light-on-surface">Tutup</button>
-        <button id="info-confirm-btn" type="button" class="hidden px-4 py-2 rounded-lg text-xs font-semibold bg-light-primary text-white">Simpan</button>
+        <button id="info-cancel-btn" type="button"
+          class="px-4 py-2 rounded-lg text-xs font-semibold bg-light-surface-container text-light-on-surface">Tutup</button>
+        <button id="info-confirm-btn" type="button"
+          class="hidden px-4 py-2 rounded-lg text-xs font-semibold bg-light-primary text-white">Simpan</button>
       </div>
     </div>
   </div>
 
   <!-- Payout Method Modal -->
-  <div id="payout-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payout-modal-title">
-    <div class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
+  <div id="payout-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="payout-modal-title">
+    <div
+      class="bg-white dark:bg-dark-surface-container rounded-2xl max-w-md w-full p-6 shadow-xl border border-light-outline-variant/50 dark:border-white/10">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="payout-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Metode Pencairan Insentif</h2>
-        <button id="close-payout-btn" type="button" aria-label="Tutup modal pencairan" class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
+        <h2 id="payout-modal-title" class="text-lg font-bold text-light-primary dark:text-dark-primary">Metode Pencairan
+          Insentif</h2>
+        <button id="close-payout-btn" type="button" aria-label="Tutup modal pencairan"
+          class="text-sm px-2 py-1 rounded hover:bg-gray-100 dark:hover:bg-white/10">✕</button>
       </div>
       <form id="payout-form" class="space-y-3">
         <div>
           <label for="payout-provider" class="block text-xs font-medium mb-1">Pilih E-Wallet / Bank</label>
-          <select id="payout-provider" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
+          <select id="payout-provider"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background">
             <option value="GoPay">E-Wallet - GoPay</option>
             <option value="OVO">E-Wallet - OVO</option>
             <option value="DANA">E-Wallet - DANA</option>
@@ -208,14 +254,17 @@
         </div>
         <div>
           <label for="payout-number" class="block text-xs font-medium mb-1">Nomor HP / Rekening / ID Tabungan</label>
-          <input id="payout-number" type="text" required placeholder="08123456789" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="payout-number" type="text" required placeholder="08123456789"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <div>
           <label for="payout-holder" class="block text-xs font-medium mb-1">Nama Pemilik Akun</label>
-          <input id="payout-holder" type="text" required placeholder="Nama sesuai akun" class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
+          <input id="payout-holder" type="text" required placeholder="Nama sesuai akun"
+            class="w-full rounded-lg border-light-outline-variant text-sm dark:bg-dark-background" />
         </div>
         <p id="payout-status" class="hidden text-xs font-medium text-green-700 dark:text-green-400"></p>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
+        <button type="submit"
+          class="w-full py-2.5 rounded-lg bg-light-primary text-white text-sm font-semibold hover:opacity-95">
           Simpan Metode Pencairan
         </button>
       </form>
@@ -224,4 +273,5 @@
 
   <script src="/assets/app.js"></script>
 </body>
+
 </html>
