@@ -459,12 +459,22 @@
         }
 
         const actionRow = doc.createElement('div');
-        actionRow.className = 'mt-2 flex gap-2';
+        actionRow.className = 'mt-2 flex flex-wrap gap-2';
         const rescanBtn = doc.createElement('button');
         rescanBtn.type = 'button';
         rescanBtn.textContent = 'Scan Ulang';
         rescanBtn.className = 'flex-1 py-2 px-3 rounded-xl bg-white/15 text-white text-xs font-semibold border border-white/25';
         rescanBtn.addEventListener('click', () => loadScreen('greenloop_ai_scan_kamera_apk'));
+
+        const sellScanBtn = doc.createElement('button');
+        sellScanBtn.type = 'button';
+        sellScanBtn.textContent = 'Jual ke Marketplace';
+        sellScanBtn.className = 'flex-1 py-2 px-3 rounded-xl bg-[#00450D] text-white text-xs font-semibold';
+        sellScanBtn.addEventListener('click', () => {
+          document.getElementById('sell-title').value = `${selectedType} (1 kg)`;
+          document.getElementById('sell-weight').value = 1;
+          openSellModal();
+        });
 
         const scoreBtn = doc.createElement('button');
         scoreBtn.type = 'button';
@@ -473,6 +483,7 @@
         scoreBtn.addEventListener('click', () => loadScreen('greenloop_ai_greenscore_apk'));
 
         actionRow.appendChild(rescanBtn);
+        actionRow.appendChild(sellScanBtn);
         actionRow.appendChild(scoreBtn);
         container.parentElement.appendChild(actionRow);
       };
