@@ -926,6 +926,15 @@
       const doc = frame.contentDocument;
       if (!doc || !doc.body || doc.getElementById('wtw-interactive-box')) return;
 
+      const headerBtns = Array.from(doc.querySelectorAll('header button, header a'));
+      const camBtn = headerBtns.length >= 2 ? headerBtns[headerBtns.length - 1] : null;
+      if (camBtn) {
+        camBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          loadScreen('greenloop_ai_scan_kamera_apk');
+        });
+      }
+
       const RATES = {
         'Plastik PET': { price: 4500, pts: 25, co2: 1.5 },
         'Kardus / Kertas': { price: 2800, pts: 15, co2: 1.1 },
