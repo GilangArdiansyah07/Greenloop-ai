@@ -660,7 +660,10 @@
         if (text.includes('tukar') && (currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web')) {
           e.preventDefault();
           const row = target.parentElement;
-          const cardTitle = row?.querySelector('h2, h3, h4, p, span')?.textContent?.trim() || 'Reward GreenScore';
+          const cardTitle =
+            Array.from(row?.querySelectorAll('h2, h3, h4, p, div > div > p, div > div > span') || [])
+              .find((el) => !el.className.includes('material') && el.children.length === 0 && (el.textContent || '').trim().length > 3 && !/poin|tersedia|umkm/i.test(el.textContent))
+              ?.textContent?.trim() || 'Reward GreenScore';
           const rowText = row?.textContent || '';
           const ptsMatch = rowText.match(/([\d.]+)\s*poin/i);
           const pointsCost = ptsMatch ? Number(ptsMatch[1].replace(/\./g, '')) : 1000;
