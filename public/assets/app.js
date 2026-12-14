@@ -197,7 +197,9 @@
         sellForm.reset();
         sellModal.classList.add('hidden');
         if (currentUser) {
-          currentUser.greenScore = (currentUser.greenScore || 0) + 25;
+          const ptsPerKg = { Plastik: 25, Kertas: 15, Logam: 40, Kaca: 12 };
+          const earned = Math.round(weightKg * (ptsPerKg[category] || 25));
+          currentUser.greenScore = (currentUser.greenScore || 0) + earned;
           authStatusArea.innerHTML = `
             <span class="text-xs font-medium hidden sm:inline">${currentUser.name} (${currentUser.greenScore} pts)</span>
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
@@ -1298,7 +1300,9 @@
         sellForm.reset();
         sellModal.classList.add('hidden');
         if (currentUser) {
-          currentUser.greenScore = (currentUser.greenScore || 0) + 25;
+          const ptsPerKg = { Plastik: 25, Kertas: 15, Logam: 40, Kaca: 12 };
+          const earned = Math.round(weightKg * (ptsPerKg[category] || 25));
+          currentUser.greenScore = (currentUser.greenScore || 0) + earned;
           authStatusArea.innerHTML = `
             <span class="text-xs font-medium hidden sm:inline">${currentUser.name} (${currentUser.greenScore} pts)</span>
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
