@@ -196,7 +196,18 @@
       } else {
         sellForm.reset();
         sellModal.classList.add('hidden');
-        refreshSession();
+        if (currentUser) {
+          currentUser.greenScore = (currentUser.greenScore || 0) + 25;
+          authStatusArea.innerHTML = `
+            <span class="text-xs font-medium hidden sm:inline">${currentUser.name} (${currentUser.greenScore} pts)</span>
+            <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
+          `;
+          document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            refreshSession();
+          });
+          syncUserProfileInIframe();
+        }
         refreshLiveStats();
         const mktScreen = currentMode === 'apk' ? 'greenloop_ai_waste_marketplace_apk' : 'greenloop_ai_waste_marketplace_web';
         loadScreen(mktScreen);
@@ -1286,7 +1297,18 @@
       } else {
         sellForm.reset();
         sellModal.classList.add('hidden');
-        refreshSession();
+        if (currentUser) {
+          currentUser.greenScore = (currentUser.greenScore || 0) + 25;
+          authStatusArea.innerHTML = `
+            <span class="text-xs font-medium hidden sm:inline">${currentUser.name} (${currentUser.greenScore} pts)</span>
+            <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
+          `;
+          document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            refreshSession();
+          });
+          syncUserProfileInIframe();
+        }
         refreshLiveStats();
         const mktScreen = currentMode === 'apk' ? 'greenloop_ai_waste_marketplace_apk' : 'greenloop_ai_waste_marketplace_web';
         loadScreen(mktScreen);
