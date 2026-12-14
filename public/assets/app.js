@@ -161,6 +161,16 @@
 
   function openSellModal() {
     sellStatus.classList.add('hidden');
+    const preview = document.getElementById('sell-photo-preview');
+    const lastPhoto = sessionStorage.getItem('greenloop_last_scan_photo');
+    if (preview) {
+      if (lastPhoto) {
+        preview.src = lastPhoto;
+        preview.classList.remove('hidden');
+      } else {
+        preview.classList.add('hidden');
+      }
+    }
     sellModal.classList.remove('hidden');
   }
 
@@ -1191,6 +1201,16 @@
 
   function openSellModal() {
     sellStatus.classList.add('hidden');
+    const preview = document.getElementById('sell-photo-preview');
+    const lastPhoto = sessionStorage.getItem('greenloop_last_scan_photo');
+    if (preview) {
+      if (lastPhoto) {
+        preview.src = lastPhoto;
+        preview.classList.remove('hidden');
+      } else {
+        preview.classList.add('hidden');
+      }
+    }
     sellModal.classList.remove('hidden');
   }
 
