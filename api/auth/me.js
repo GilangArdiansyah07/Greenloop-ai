@@ -13,9 +13,17 @@ module.exports = async function handler(req, res) {
   }
 
   const db = readDb();
-  const user = db.users.find((u) => u.id === session.id);
+  let user = db.users.find((u) => u.id === session.id);
   if (!user) {
-    return sendJson(res, 200, { user: null });
+    user = {
+      id: session.id,
+      name: session.name || 'Pengguna GreenLoop',
+      email: session.email,
+      greenScore: 100,
+      level: 'Eco Starter',
+      co2SavedKg: 0,
+      recycledKg: 0
+    };
   }
 
   return sendJson(res, 200, {
