@@ -1056,54 +1056,27 @@
       const doc = frame.contentDocument;
       if (!doc || !doc.body) return;
 
-      const CONTENTS = {
-        'mulai belajar': {
-          title: 'Buku Panduan: Alur Sirkular GreenLoop',
-          message:
-            '1. Pilah: Pisahkan plastik (PET/HDPE), kertas/kardus, logam, dan kaca dalam kondisi bersih & kering.\n\n' +
-            '2. Nilai: Scan sampah lewat Scan Kamera / Galeri untuk melihat estimasi nilai ekonomi di AI Waste-to-Wealth.\n\n' +
-            '3. Olah & Jual: Pasang di Waste Marketplace agar terhubung dengan Bank Sampah / UMKM.\n\n' +
-            '4. Kembali: Dapatkan GreenScore otomatis setelah berhasil menjual di Marketplace.'
-        },
-        'mengenal jenis plastik pet': {
-          title: 'Materi: Mengenal Jenis Plastik PET',
-          message:
-            'Plastik PET (kode daur ulang #1) paling sering ditemukan pada botol air mineral dan minuman kemasan.\n\n' +
-            'Cara menyiapkan agar bernilai jual tinggi:\n' +
-            '• Kosongkan dan bilas botol.\n' +
-            '• Lepas tutup botol dan label plastik.\n' +
-            '• Tekan/pipihkan botol agar hemat ruang.\n' +
-            '• Estimasi harga: Rp 4.500/kg di Waste Marketplace.'
-        },
-        'kompos organik rumah tangga': {
-          title: 'Materi: Kompos Organik Rumah Tangga',
-          message:
-            'Sampah organik dapur (sisa sayur, kulit buah, ampas kopi) dapat diolah menjadi kompos padat atau pupuk cair.\n\n' +
-            'Langkah praktis:\n' +
-            '• Siapkan wadah komposter berventilasi.\n' +
-            '• Campur sampah hijau (sisa sayur) dengan sampah cokelat (daun kering/kardus sobek).\n' +
-            '• Aduk seminggu sekali; kompos matang dalam 3–4 minggu.'
-        }
-      };
-
       doc.querySelectorAll('button, a, div').forEach((el) => {
         const txt = (el.textContent || '').trim().toLowerCase();
         if (txt === 'mulai belajar') {
           el.onclick = (e) => {
             e.preventDefault();
-            showActionModal(CONTENTS['mulai belajar']);
+            e.stopPropagation();
+            frame.src = '/pages/greenloop_ai_buku_panduan_apk.html#alur-sirkular';
           };
         } else if (txt.includes('mengenal jenis plastik pet') && el.tagName !== 'BODY' && el.children.length <= 3) {
           el.style.cursor = 'pointer';
           el.onclick = (e) => {
             e.preventDefault();
-            showActionModal(CONTENTS['mengenal jenis plastik pet']);
+            e.stopPropagation();
+            frame.src = '/pages/greenloop_ai_buku_panduan_apk.html#plastik-pet';
           };
         } else if (txt.includes('kompos organik rumah tangga') && el.tagName !== 'BODY' && el.children.length <= 3) {
           el.style.cursor = 'pointer';
           el.onclick = (e) => {
             e.preventDefault();
-            showActionModal(CONTENTS['kompos organik rumah tangga']);
+            e.stopPropagation();
+            frame.src = '/pages/greenloop_ai_buku_panduan_apk.html#kompos-organik';
           };
         }
       });
