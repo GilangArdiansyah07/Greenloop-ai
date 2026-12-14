@@ -661,37 +661,45 @@
           e.preventDefault();
           const row = target.parentElement;
           const cardTitle = row?.querySelector('h2, h3, h4, p, span')?.textContent?.trim() || 'Reward GreenScore';
+          const rowText = row?.textContent || '';
+          const ptsMatch = rowText.match(/([\d.]+)\s*poin/i);
+          const pointsCost = ptsMatch ? Number(ptsMatch[1].replace(/\./g, '')) : 1000;
           const savedPayout = localStorage.getItem('greenloop_payout_method') || '';
           const userPts = currentUser ? currentUser.greenScore : 0;
           showActionModal({
             title: 'Konfirmasi Penukaran Poin',
             message: savedPayout
-              ? `Hadiah: ${cardTitle}\nPoin Anda saat ini: ${userPts.toLocaleString('id-ID')} Poin\nTujuan Pencairan: ${savedPayout}`
-              : `Hadiah: ${cardTitle}\nPoin Anda saat ini: ${userPts.toLocaleString('id-ID')} Poin\nMasukkan tujuan pencairan (E-Wallet / Rekening):`,
+              ? `Hadiah: ${cardTitle}\nBiaya: ${pointsCost.toLocaleString('id-ID')} Poin\nPoin Anda saat ini: ${userPts.toLocaleString('id-ID')} Poin\nTujuan Pencairan: ${savedPayout}`
+              : `Hadiah: ${cardTitle}\nBiaya: ${pointsCost.toLocaleString('id-ID')} Poin\nPoin Anda saat ini: ${userPts.toLocaleString('id-ID')} Poin\nMasukkan tujuan pencairan (E-Wallet / Rekening):`,
             withInput: !savedPayout,
             placeholder: 'Contoh: GoPay - 08123456789',
             confirmText: 'Konfirmasi Penukaran',
-            onConfirm: (val, showStatus) => {
+            onConfirm: async (val, showStatus) => {
               const finalDest = savedPayout || val;
               if (!finalDest) return showStatus('Harap isi tujuan pencairan terlebih dahulu.');
+              if (userPts < pointsCost) {
+                return showStatus(`Poin Anda (${userPts.toLocaleString('id-ID')}) belum mencukupi. Butuh ${pointsCost.toLocaleString('id-ID')} Poin.`);
+              }
               localStorage.setItem('greenloop_payout_method', finalDest);
-              target.textContent = 'Penukaran Berhasil ✓';
-              target.disabled = true;
-              target.classList.add('opacity-80');
-              fetch('/api/orders', {
+              const res = await fetch('/api/orders', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                   item: `Tukar Poin: ${cardTitle}`,
                   qty: 1,
                   address: finalDest,
-                  payment: 'Tukar GreenScore'
+                  payment: 'Tukar GreenScore',
+                  pointsCost
                 })
-              }).then(() => {
-                refreshLiveStats();
-                refreshSession();
-              }).catch(() => {});
-              showStatus(`Penukaran "${cardTitle}" ke ${finalDest} berhasil diproses! Cek di Aktivitas & Notifikasi.`);
+              });
+              const data = await res.json();
+              if (!res.ok) return showStatus(data.error || 'Penukaran gagal.');
+              target.textContent = 'Penukaran Berhasil ✓';
+              target.disabled = true;
+              target.classList.add('opacity-80');
+              refreshLiveStats();
+              refreshSession();
+              showStatus(`Penukaran "${cardTitle}" berhasil! Poin Anda berkurang ${pointsCost.toLocaleString('id-ID')} Poin.`);
             }
           });
           return;

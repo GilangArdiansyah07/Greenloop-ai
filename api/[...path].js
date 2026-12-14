@@ -132,13 +132,19 @@ module.exports = async function handler(req, res) {
         co2SavedKg,
         createdAt: new Date().toISOString()
       };
-      db.activities.unshift(activity);
-      if (session) {
-        const user = db.users.find((u) => u.id === session.id);
-        if (user) {
-          user.greenScore = (user.greenScore || 0) + 15;
+      const pointsCost = Number(body.pointsCost) > 0 ? Number(body.pointsCost) : 0;
+      if (payment === 'Tukar GreenScore' && pointsCost > 0) {
+        if (!session) {
+          return sendJson(res, 401, { error: 'Silakan masuk terlebih dahulu untuk menukar poin' });
         }
+        const user = db.users.find((u) => u.id === session.id);
+        if (!user || (user.greenScore || 0) < pointsCost) {
+          return sendJson(res, 400, { error: `Poin Anda tidak mencukupi (butuh ${pointsCost} Poin)` });
+        }
+        user.greenScore -= pointsCost;
       }
+
+      db.activities.unshift(activity);
       db.notifications.unshift({
         id: `notif-${crypto.randomUUID().slice(0, 8)}`,
         title: `GreenScore +${points} Poin`,
@@ -177,13 +183,19 @@ module.exports = async function handler(req, res) {
         co2SavedKg: Number((qty * 0.8).toFixed(2)),
         createdAt: new Date().toISOString()
       };
-      db.activities.unshift(activity);
-      if (session) {
-        const user = db.users.find((u) => u.id === session.id);
-        if (user) {
-          user.greenScore = (user.greenScore || 0) + 15;
+      const pointsCost = Number(body.pointsCost) > 0 ? Number(body.pointsCost) : 0;
+      if (payment === 'Tukar GreenScore' && pointsCost > 0) {
+        if (!session) {
+          return sendJson(res, 401, { error: 'Silakan masuk terlebih dahulu untuk menukar poin' });
         }
+        const user = db.users.find((u) => u.id === session.id);
+        if (!user || (user.greenScore || 0) < pointsCost) {
+          return sendJson(res, 400, { error: `Poin Anda tidak mencukupi (butuh ${pointsCost} Poin)` });
+        }
+        user.greenScore -= pointsCost;
       }
+
+      db.activities.unshift(activity);
       db.notifications.unshift({
         id: `notif-${crypto.randomUUID().slice(0, 8)}`,
         title: 'Pesanan Marketplace Dibuat',
