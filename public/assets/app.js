@@ -324,10 +324,12 @@
       video.srcObject = stream;
 
       let flashOn = false;
-      const flashBtn = Array.from(doc.querySelectorAll('button')).find((b) => {
-        const t = (b.textContent || '').trim().toLowerCase();
-        return t.includes('flash') || t === '⚡' || b.querySelector('svg');
-      });
+      const headerBtns = Array.from(doc.querySelectorAll('header button, header a'));
+      const flashBtn =
+        headerBtns.find((b) => {
+          const t = (b.textContent || '').trim().toLowerCase();
+          return t.includes('flash') || t.includes('bolt') || t === '⚡';
+        }) || (headerBtns.length >= 2 ? headerBtns[headerBtns.length - 1] : null);
       if (flashBtn && flashBtn !== captureBtn) {
         flashBtn.addEventListener('click', async (e) => {
           e.preventDefault();
