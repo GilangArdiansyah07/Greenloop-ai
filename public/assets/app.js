@@ -325,6 +325,21 @@
         doc.body.appendChild(fixedBar);
       }
 
+      const fixedBar = doc.getElementById('gl-fixed-scan-bar');
+      let fileInput = doc.getElementById('gl-gallery-input');
+      if (!fileInput) {
+        fileInput = doc.createElement('input');
+        fileInput.id = 'gl-gallery-input';
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        fileInput.className = 'hidden';
+        doc.body.appendChild(fileInput);
+      }
+      if (fixedBar) {
+        fixedBar.querySelector('#gl-galeri-btn').onclick = () => fileInput.click();
+        fixedBar.querySelector('#gl-galeri-tab').onclick = () => fileInput.click();
+      }
+
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
       const targetImg = doc.querySelector('img');
       if (!targetImg || !targetImg.parentElement) return;
