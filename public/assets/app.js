@@ -448,6 +448,17 @@
       if (shutterBtn) {
         shutterBtn.addEventListener('click', handleCapture);
       }
+      if (shutterBtn && shutterBtn.parentElement && shutterBtn.parentElement.parentElement) {
+        const controlsBar = shutterBtn.parentElement.parentElement;
+        controlsBar.style.position = 'fixed';
+        controlsBar.style.bottom = '0';
+        controlsBar.style.left = '0';
+        controlsBar.style.right = '0';
+        controlsBar.style.zIndex = '40';
+        controlsBar.style.background = 'rgba(16, 20, 15, 0.92)';
+        controlsBar.style.paddingBottom = '12px';
+        controlsBar.style.paddingTop = '8px';
+      }
 
       const fileInput = doc.createElement('input');
       fileInput.type = 'file';
