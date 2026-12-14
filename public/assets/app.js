@@ -276,6 +276,9 @@
     if (currentScreen === 'greenloop_ai_notifikasi_apk') {
       renderLiveNotifications();
     }
+    if (currentScreen === 'greenloop_ai_ai_waste_to_wealth_apk' || currentScreen === 'greenloop_ai_ai_waste_to_wealth_web') {
+      initWasteToWealth();
+    }
     if (currentScreen === 'greenloop_ai_waste_marketplace_web' || currentScreen === 'greenloop_ai_waste_marketplace_apk') {
       renderLiveMarketplace();
     }
@@ -889,6 +892,87 @@
       });
       section.appendChild(grid);
       main.prepend(section);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function initWasteToWealth() {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.body || doc.getElementById('wtw-interactive-box')) return;
+
+      const RATES = {
+        'Plastik PET': { price: 4500, pts: 25, co2: 1.5 },
+        'Kardus / Kertas': { price: 2800, pts: 15, co2: 1.1 },
+        'Kaleng Aluminium': { price: 14000, pts: 40, co2: 2.8 },
+        'Botol Kaca': { price: 1800, pts: 12, co2: 0.9 }
+      };
+
+      const main = doc.querySelector('main') || doc.body;
+      const box = doc.createElement('section');
+      box.id = 'wtw-interactive-box';
+      box.className = 'p-4 mx-4 my-3 rounded-2xl bg-white border border-[#C0C9BB] shadow-sm space-y-3';
+      box.innerHTML = `
+        <h3 class="text-sm font-bold text-[#00450D]">Kalkulator AI Waste-to-Wealth</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <select id="wtw-type" class="rounded-lg border border-[#C0C9BB] text-sm p-2">
+            ${Object.keys(RATES).map((k) => `<option value="${k}">${k}</option>`).join('')}
+          </select>
+          <input id="wtw-kg" type="number" min="0.5" step="0.5" value="2" class="rounded-lg border border-[#C0C9BB] text-sm p-2" placeholder="Berat (kg)" />
+        </div>
+        <div id="wtw-result" class="p-3 rounded-xl bg-[#F2F5EC] text-xs text-[#191D17] space-y-1"></div>
+        <div class="flex gap-2">
+          <button type="button" id="wtw-sell-btn" class="flex-1 py-2 px-3 rounded-xl bg-[#00450D] text-white text-xs font-semibold">Jual ke Marketplace</button>
+          <button type="button" id="wtw-claim-btn" class="flex-1 py-2 px-3 rounded-xl bg-[#CAE8C2] text-[#1E361C] text-xs font-semibold">Klaim GreenScore</button>
+        </div>
+        <p id="wtw-status" class="hidden text-xs font-medium text-[#166534]"></p>
+      `;
+      main.prepend(box);
+
+      const typeEl = box.querySelector('#wtw-type');
+      const kgEl = box.querySelector('#wtw-kg');
+      const resEl = box.querySelector('#wtw-result');
+      const statusEl = box.querySelector('#wtw-status');
+
+      function updateCalc() {
+        const rate = RATES[typeEl.value] || RATES['Plastik PET'];
+        const kg = Math.max(0.5, Number(kgEl.value) || 1);
+        const totalRp = Math.round(kg * rate.price).toLocaleString('id-ID');
+        const pts = Math.round(kg * rate.pts);
+        const co2 = (kg * rate.co2).toFixed(1);
+        resEl.innerHTML = `
+          <div>Estimasi Nilai Ekonomi: <b>Rp ${totalRp}</b></div>
+          <div>Potensi Poin: <b>+${pts} GreenScore</b> • CO₂ Terselamatkan: <b>${co2} kg</b></div>
+        `;
+      }
+
+      typeEl.addEventListener('change', updateCalc);
+      kgEl.addEventListener('input', updateCalc);
+      updateCalc();
+
+      box.querySelector('#wtw-sell-btn').addEventListener('click', () => {
+        document.getElementById('sell-title').value = `${typeEl.value} (${kgEl.value} kg)`;
+        document.getElementById('sell-weight').value = kgEl.value;
+        openSellModal();
+      });
+
+      box.querySelector('#wtw-claim-btn').addEventListener('click', async () => {
+        const res = await fetch('/api/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ wasteType: typeEl.value, weightKg: Number(kgEl.value) || 1 })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          statusEl.textContent = `Berhasil diklaim! +${data.points} GreenScore ditambahkan.`;
+          refreshSession();
+          refreshLiveStats();
+        } else {
+          statusEl.textContent = 'Silakan login terlebih dahulu untuk klaim GreenScore.';
+        }
+        statusEl.classList.remove('hidden');
+      });
     } catch {
       // Ignore
     }
