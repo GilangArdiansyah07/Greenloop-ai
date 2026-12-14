@@ -1008,8 +1008,10 @@
           el.textContent = displaySub;
         } else if (/yohana/i.test(txt)) {
           el.textContent = txt.replace(/yohana/gi, firstName);
-        } else if (currentUser && /2\.450\s*poin/i.test(txt)) {
-          el.textContent = `${currentUser.greenScore.toLocaleString('id-ID')} Poin`;
+        } else if (currentUser && /^2[.,]450(\s*poin)?$/i.test(txt.trim())) {
+          el.textContent = /poin/i.test(txt)
+            ? `${currentUser.greenScore.toLocaleString('id-ID')} Poin`
+            : currentUser.greenScore.toLocaleString('id-ID');
         } else if (!currentUser && /keluar akun/i.test(txt)) {
           el.textContent = 'Masuk / Daftar Akun';
           el.classList.remove('text-red-600', 'bg-red-50');
