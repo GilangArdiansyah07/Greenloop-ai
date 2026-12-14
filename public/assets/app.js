@@ -343,48 +343,12 @@
       }
 
       const showScanResult = (photoDataUrl) => {
-        const existing = doc.getElementById('gl-scan-result-overlay');
-        if (existing) existing.remove();
-        const overlay = doc.createElement('div');
-        overlay.id = 'gl-scan-result-overlay';
-        overlay.style.cssText = 'position:fixed;inset:0;z-index:60;background:rgba(16,20,15,0.96);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;';
-        overlay.innerHTML = `
-          <div style="width:100%;max-width:340px;background:#1C201B;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:14px;font-weight:700;color:#91D78A;">Hasil Scan AI</span>
-              <button type="button" id="gl-rescan-x" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
-            </div>
-            <img src="${photoDataUrl}" alt="Hasil Scan" style="width:100%;height:180px;object-fit:cover;border-radius:12px;" />
-            <select id="gl-res-type" style="width:100%;padding:8px 10px;border-radius:10px;background:#10140F;color:#fff;border:1px solid rgba(255,255,255,0.2);font-size:13px;">
-              <option value="Plastik PET">Jenis: Plastik PET (+25 pts)</option>
-              <option value="Botol Kaca">Jenis: Botol Kaca (+25 pts)</option>
-              <option value="Kertas / Kardus">Jenis: Kertas / Kardus (+25 pts)</option>
-              <option value="Logam / Kaleng">Jenis: Logam / Kaleng (+25 pts)</option>
-            </select>
-            <p id="gl-res-status" style="font-size:12px;color:#91D78A;margin:0;">Menyimpan poin GreenScore...</p>
-            <div style="display:flex;gap:8px;">
-              <button type="button" id="gl-res-sell" style="flex:1;padding:10px;border-radius:10px;background:#00450D;color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;">Jual ke Marketplace</button>
-              <button type="button" id="gl-res-again" style="flex:1;padding:10px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;">Scan Ulang</button>
-            </div>
-          </div>
-        `;
-        doc.body.appendChild(overlay);
-
-        const typeSel = overlay.querySelector('#gl-res-type');
-        const statusP = overlay.querySelector('#gl-res-status');
-        const updateScanText = () => {
-          statusP.textContent = `Terdeteksi: ${typeSel.value}. Jual ke Marketplace untuk mendapatkan +25 GreenScore.`;
-        };
-        updateScanText();
-        typeSel.onchange = updateScanText;
-
-        overlay.querySelector('#gl-rescan-x').onclick = () => overlay.remove();
-        overlay.querySelector('#gl-res-again').onclick = () => overlay.remove();
-        overlay.querySelector('#gl-res-sell').onclick = () => {
-          document.getElementById('sell-title').value = `${typeSel.value} (1 kg)`;
-          document.getElementById('sell-weight').value = 1;
-          openSellModal();
-        };
+        try {
+          sessionStorage.setItem('greenloop_last_scan_photo', photoDataUrl);
+        } catch {
+          // Ignore quota error
+        }
+        loadScreen('greenloop_ai_ai_waste_to_wealth_apk');
       };
 
       fileInput.onchange = () => {
@@ -1096,11 +1060,13 @@
       };
 
       const main = doc.querySelector('main') || doc.body;
+      const lastPhoto = sessionStorage.getItem('greenloop_last_scan_photo');
       const box = doc.createElement('section');
       box.id = 'wtw-interactive-box';
       box.className = 'p-4 mx-4 my-3 rounded-2xl bg-white border border-[#C0C9BB] shadow-sm space-y-3';
       box.innerHTML = `
         <h3 class="text-sm font-bold text-[#00450D]">Kalkulator AI Waste-to-Wealth</h3>
+        ${lastPhoto ? `<img src="${lastPhoto}" alt="Foto Hasil Scan" class="w-full h-40 object-cover rounded-xl border border-[#C0C9BB]" />` : ''}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <select id="wtw-type" class="rounded-lg border border-[#C0C9BB] text-sm p-2">
             ${Object.keys(RATES).map((k) => `<option value="${k}">${k}</option>`).join('')}
