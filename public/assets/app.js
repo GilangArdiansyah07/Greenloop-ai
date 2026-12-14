@@ -311,7 +311,9 @@
 
       const container = targetImg.parentElement;
       container.classList.add('relative', 'overflow-hidden');
-      container.style.maxHeight = '44vh';
+      container.style.height = '38vh';
+      container.style.minHeight = '210px';
+      container.style.maxHeight = '38vh';
       const video = doc.createElement('video');
       video.setAttribute('autoplay', '');
       video.setAttribute('playsinline', '');
