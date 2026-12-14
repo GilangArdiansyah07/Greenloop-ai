@@ -1054,44 +1054,59 @@
   function initEcoLearning() {
     try {
       const doc = frame.contentDocument;
-      if (!doc || !doc.body || doc.getElementById('eco-guide-box')) return;
+      if (!doc || !doc.body) return;
 
-      const guides = [
-        {
-          title: 'Bab 1: Panduan Pilah Plastik (PET, HDPE, PP)',
-          body: '1. Kosongkan isi botol/wadah.\n2. Bilas ringan dan keringkan agar tidak berbau.\n3. Lepas label jika memungkinkan, lalu tekan botol agar hemat tempat.\nNilai jual tinggi: Botol PET bening bersih.'
+      const CONTENTS = {
+        'mulai belajar': {
+          title: 'Buku Panduan: Alur Sirkular GreenLoop',
+          message:
+            '1. Pilah: Pisahkan plastik (PET/HDPE), kertas/kardus, logam, dan kaca dalam kondisi bersih & kering.\n\n' +
+            '2. Nilai: Scan sampah lewat Scan Kamera / Galeri untuk melihat estimasi nilai ekonomi di AI Waste-to-Wealth.\n\n' +
+            '3. Olah & Jual: Pasang di Waste Marketplace agar terhubung dengan Bank Sampah / UMKM.\n\n' +
+            '4. Kembali: Dapatkan GreenScore otomatis setelah berhasil menjual di Marketplace.'
         },
-        {
-          title: 'Bab 2: Panduan Pilah Kertas & Kardus',
-          body: '1. Pastikan kertas/kardus kering dan tidak terkena minyak atau makanan.\n2. Lipat kardus hingga rata dan ikat rapi.\n3. Pisahkan dari plastik/lakban berlebih.'
+        'mengenal jenis plastik pet': {
+          title: 'Materi: Mengenal Jenis Plastik PET',
+          message:
+            'Plastik PET (kode daur ulang #1) paling sering ditemukan pada botol air mineral dan minuman kemasan.\n\n' +
+            'Cara menyiapkan agar bernilai jual tinggi:\n' +
+            '• Kosongkan dan bilas botol.\n' +
+            '• Lepas tutup botol dan label plastik.\n' +
+            '• Tekan/pipihkan botol agar hemat ruang.\n' +
+            '• Estimasi harga: Rp 4.500/kg di Waste Marketplace.'
         },
-        {
-          title: 'Bab 3: Panduan Pilah Logam & Botol Kaca',
-          body: '1. Kaleng minuman aluminium dibilas lalu dipress.\n2. Botol kaca dipisahkan berdasarkan warna (bening/hijau/cokelat) dan dijaga agar tidak pecah.'
-        },
-        {
-          title: 'Bab 4: Cara Jual & Dapatkan GreenScore',
-          body: '1. Scan sampah lewat menu Scan Kamera / Galeri.\n2. Cek estimasi harga di AI Waste-to-Wealth.\n3. Klik Jual ke Marketplace untuk memasang penawaran dan otomatis mendapatkan +25 GreenScore.'
+        'kompos organik rumah tangga': {
+          title: 'Materi: Kompos Organik Rumah Tangga',
+          message:
+            'Sampah organik dapur (sisa sayur, kulit buah, ampas kopi) dapat diolah menjadi kompos padat atau pupuk cair.\n\n' +
+            'Langkah praktis:\n' +
+            '• Siapkan wadah komposter berventilasi.\n' +
+            '• Campur sampah hijau (sisa sayur) dengan sampah cokelat (daun kering/kardus sobek).\n' +
+            '• Aduk seminggu sekali; kompos matang dalam 3–4 minggu.'
         }
-      ];
+      };
 
-      const main = doc.querySelector('main') || doc.body;
-      const box = doc.createElement('section');
-      box.id = 'eco-guide-box';
-      box.className = 'p-4 mx-4 my-3 rounded-2xl bg-white border border-[#C0C9BB] shadow-sm space-y-2.5';
-      box.innerHTML = `<h3 class="text-sm font-bold text-[#00450D]">Buku Panduan GreenLoop AI</h3>`;
-
-      guides.forEach((g) => {
-        const details = doc.createElement('details');
-        details.className = 'rounded-xl border border-[#C0C9BB]/70 bg-[#F7FBF1] p-3';
-        details.innerHTML = `
-          <summary class="text-xs font-bold text-[#191D17] cursor-pointer">${g.title}</summary>
-          <p class="mt-2 text-xs text-[#41493E] whitespace-pre-line leading-relaxed">${g.body}</p>
-        `;
-        box.appendChild(details);
+      doc.querySelectorAll('button, a, div').forEach((el) => {
+        const txt = (el.textContent || '').trim().toLowerCase();
+        if (txt === 'mulai belajar') {
+          el.onclick = (e) => {
+            e.preventDefault();
+            showActionModal(CONTENTS['mulai belajar']);
+          };
+        } else if (txt.includes('mengenal jenis plastik pet') && el.tagName !== 'BODY' && el.children.length <= 3) {
+          el.style.cursor = 'pointer';
+          el.onclick = (e) => {
+            e.preventDefault();
+            showActionModal(CONTENTS['mengenal jenis plastik pet']);
+          };
+        } else if (txt.includes('kompos organik rumah tangga') && el.tagName !== 'BODY' && el.children.length <= 3) {
+          el.style.cursor = 'pointer';
+          el.onclick = (e) => {
+            e.preventDefault();
+            showActionModal(CONTENTS['kompos organik rumah tangga']);
+          };
+        }
       });
-
-      main.prepend(box);
     } catch {
       // Ignore
     }
