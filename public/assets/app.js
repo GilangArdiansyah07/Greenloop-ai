@@ -323,6 +323,28 @@
       });
       video.srcObject = stream;
 
+      let flashOn = false;
+      const flashBtn = Array.from(doc.querySelectorAll('button')).find((b) => {
+        const t = (b.textContent || '').trim().toLowerCase();
+        return t.includes('flash') || t === '⚡' || b.querySelector('svg');
+      });
+      if (flashBtn && flashBtn !== captureBtn) {
+        flashBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          flashOn = !flashOn;
+          flashBtn.classList.toggle('ring-2', flashOn);
+          flashBtn.classList.toggle('ring-yellow-300', flashOn);
+          const track = stream.getVideoTracks()[0];
+          if (track && track.getCapabilities && track.getCapabilities().torch) {
+            try {
+              await track.applyConstraints({ advanced: [{ torch: flashOn }] });
+            } catch {
+              // Ignore if device denies torch
+            }
+          }
+        });
+      }
+
       const badge = Array.from(doc.querySelectorAll('span, div, p')).find(
         (el) => el.children.length === 0 && /terdeteksi/i.test(el.textContent || '')
       );
