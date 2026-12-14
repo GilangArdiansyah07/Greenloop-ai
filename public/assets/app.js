@@ -184,11 +184,13 @@
         sellStatus.textContent = data.error || 'Silakan masuk terlebih dahulu untuk menawarkan material.';
         sellStatus.className = 'text-xs font-medium text-red-600';
       } else {
-        sellStatus.textContent = `Berhasil! "${title}" (${weightKg} kg) telah dipasang di Waste Marketplace.`;
-        sellStatus.className = 'text-xs font-medium text-green-700';
         sellForm.reset();
+        sellModal.classList.add('hidden');
+        refreshSession();
         refreshLiveStats();
-        renderLiveMarketplace();
+        const mktScreen = currentMode === 'apk' ? 'greenloop_ai_waste_marketplace_apk' : 'greenloop_ai_waste_marketplace_web';
+        loadScreen(mktScreen);
+        return;
       }
       sellStatus.classList.remove('hidden');
     } catch {
@@ -362,9 +364,8 @@
             <p id="gl-res-status" style="font-size:12px;color:#91D78A;margin:0;">Menyimpan poin GreenScore...</p>
             <div style="display:flex;gap:8px;">
               <button type="button" id="gl-res-sell" style="flex:1;padding:10px;border-radius:10px;background:#00450D;color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;">Jual ke Marketplace</button>
-              <button type="button" id="gl-res-score" style="flex:1;padding:10px;border-radius:10px;background:#91D78A;color:#003909;font-size:12px;font-weight:600;border:none;cursor:pointer;">Lihat GreenScore</button>
+              <button type="button" id="gl-res-again" style="flex:1;padding:10px;border-radius:10px;background:rgba(255,255,255,0.12);color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;">Scan Ulang</button>
             </div>
-            <button type="button" id="gl-res-again" style="width:100%;padding:8px;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;">Scan Ulang</button>
           </div>
         `;
         doc.body.appendChild(overlay);
@@ -379,7 +380,6 @@
 
         overlay.querySelector('#gl-rescan-x').onclick = () => overlay.remove();
         overlay.querySelector('#gl-res-again').onclick = () => overlay.remove();
-        overlay.querySelector('#gl-res-score').onclick = () => loadScreen('greenloop_ai_greenscore_apk');
         overlay.querySelector('#gl-res-sell').onclick = () => {
           document.getElementById('sell-title').value = `${typeSel.value} (1 kg)`;
           document.getElementById('sell-weight').value = 1;
@@ -1266,11 +1266,13 @@
         sellStatus.textContent = data.error || 'Silakan masuk terlebih dahulu untuk menawarkan material.';
         sellStatus.className = 'text-xs font-medium text-red-600';
       } else {
-        sellStatus.textContent = `Berhasil! "${title}" (${weightKg} kg) telah dipasang di Waste Marketplace.`;
-        sellStatus.className = 'text-xs font-medium text-green-700';
         sellForm.reset();
+        sellModal.classList.add('hidden');
+        refreshSession();
         refreshLiveStats();
-        renderLiveMarketplace();
+        const mktScreen = currentMode === 'apk' ? 'greenloop_ai_waste_marketplace_apk' : 'greenloop_ai_waste_marketplace_web';
+        loadScreen(mktScreen);
+        return;
       }
       sellStatus.classList.remove('hidden');
     } catch {
