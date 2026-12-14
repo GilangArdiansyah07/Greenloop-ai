@@ -372,7 +372,7 @@
       const captureBtn = doc.createElement('button');
       captureBtn.type = 'button';
       captureBtn.textContent = 'Ambil Foto & Scan';
-      captureBtn.className = 'mt-2 w-full py-2.5 px-4 rounded-xl bg-[#00450D] text-white text-sm font-semibold shadow hover:opacity-90';
+      captureBtn.className = 'hidden mt-2 w-full py-2 px-4 rounded-xl bg-[#00450D] text-white text-xs font-semibold shadow';
       container.parentElement.appendChild(captureBtn);
 
       const handleCapture = async () => {
