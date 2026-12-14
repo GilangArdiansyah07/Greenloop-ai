@@ -1029,6 +1029,9 @@
           el.textContent = /poin/i.test(txt)
             ? `${currentUser.greenScore.toLocaleString('id-ID')} Poin`
             : currentUser.greenScore.toLocaleString('id-ID');
+        } else if (currentScreen === 'greenloop_ai_greenscore_apk' && /tas belanja daur ulang/i.test(txt)) {
+          const card = el.closest('div.rounded-2xl, div.rounded-xl, div.border');
+          if (card) card.style.display = 'none';
         } else if (!currentUser && /keluar akun/i.test(txt)) {
           el.textContent = 'Masuk / Daftar Akun';
           el.classList.remove('text-red-600', 'bg-red-50');
