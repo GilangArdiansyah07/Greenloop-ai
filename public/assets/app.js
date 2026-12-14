@@ -693,7 +693,7 @@
         openAuthModal(true);
       }
     } catch {
-      // Keep default button
+      openAuthModal(true);
     }
   }
 
