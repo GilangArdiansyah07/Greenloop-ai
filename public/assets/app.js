@@ -485,8 +485,10 @@
         shutterBtn.addEventListener('click', handleCapture);
       }
       if (fixedBar) {
-        fixedBar.querySelector('#gl-shutter-btn').onclick = handleCapture;
-        fixedBar.querySelector('#gl-flip-btn').onclick = async () => {
+        fixedBar.querySelector('#gl-shutter-btn').addEventListener('click', handleCapture);
+        fixedBar.querySelector('#gl-galeri-btn').addEventListener('click', () => fileInput.click());
+        fixedBar.querySelector('#gl-galeri-tab').addEventListener('click', () => fileInput.click());
+        fixedBar.querySelector('#gl-flip-btn').addEventListener('click', async () => {
           currentFacing = currentFacing === 'environment' ? 'user' : 'environment';
           try {
             stream.getTracks().forEach((t) => t.stop());
