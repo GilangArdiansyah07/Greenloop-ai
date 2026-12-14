@@ -310,11 +310,12 @@
       if (!targetImg || !targetImg.parentElement) return;
 
       const container = targetImg.parentElement;
+      container.classList.add('relative', 'overflow-hidden');
       const video = doc.createElement('video');
       video.setAttribute('autoplay', '');
       video.setAttribute('playsinline', '');
       video.setAttribute('muted', '');
-      video.className = 'w-full h-full object-cover rounded-xl';
+      video.className = 'w-full h-full object-cover absolute inset-0 rounded-xl';
       targetImg.replaceWith(video);
 
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -484,6 +485,12 @@
           });
         }
       });
+      if (shutterBtn && shutterBtn.previousElementSibling) {
+        shutterBtn.previousElementSibling.addEventListener('click', (e) => {
+          e.preventDefault();
+          fileInput.click();
+        });
+      }
     } catch {
       // Kamera tidak diizinkan atau tidak tersedia
     }
