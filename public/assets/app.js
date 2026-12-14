@@ -310,11 +310,17 @@
       if (!doc.getElementById('gl-fixed-scan-bar')) {
         const fixedBar = doc.createElement('div');
         fixedBar.id = 'gl-fixed-scan-bar';
-        fixedBar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(16,20,15,0.95);padding:10px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,0.12);';
+        fixedBar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:50;background:#10140F;padding:10px 20px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;';
         fixedBar.innerHTML = `
-          <button type="button" id="gl-galeri-btn" style="padding:8px 14px;border-radius:12px;background:rgba(255,255,255,0.12);color:#fff;font-size:12px;font-weight:600;">Galeri</button>
-          <button type="button" id="gl-shutter-btn" aria-label="Ambil Foto" style="width:56px;height:56px;border-radius:9999px;background:#91D78A;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,0.4);"></button>
-          <span style="width:64px;text-align:right;color:#91D78A;font-size:11px;font-weight:600;">Scan AI</span>
+          <div style="display:flex;align-items:center;gap:24px;font-size:13px;font-weight:600;">
+            <span style="color:#91D78A;border-bottom:2px solid #91D78A;padding-bottom:2px;">Foto</span>
+            <button type="button" id="gl-galeri-tab" style="color:#E0E4DB;background:none;border:none;font-weight:600;cursor:pointer;">Galeri</button>
+          </div>
+          <div style="width:100%;max-width:320px;display:flex;align-items:center;justify-content:space-between;">
+            <button type="button" id="gl-galeri-btn" aria-label="Galeri" style="width:44px;height:44px;border-radius:12px;background:#1C201B;border:1px solid rgba(255,255,255,0.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;">🖼️</button>
+            <button type="button" id="gl-shutter-btn" aria-label="Ambil Foto" style="width:62px;height:62px;border-radius:9999px;background:#91D78A;border:4px solid #E0E4DB;box-shadow:0 4px 12px rgba(0,0,0,0.4);"></button>
+            <button type="button" id="gl-flip-btn" aria-label="Balik Kamera" style="width:44px;height:44px;border-radius:12px;background:#1C201B;border:1px solid rgba(255,255,255,0.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;">🔄</button>
+          </div>
         `;
         doc.body.appendChild(fixedBar);
       }
@@ -466,6 +472,7 @@
       if (fixedBar) {
         fixedBar.querySelector('#gl-shutter-btn').addEventListener('click', handleCapture);
         fixedBar.querySelector('#gl-galeri-btn').addEventListener('click', () => fileInput.click());
+        fixedBar.querySelector('#gl-galeri-tab').addEventListener('click', () => fileInput.click());
       }
 
       const fileInput = doc.createElement('input');
