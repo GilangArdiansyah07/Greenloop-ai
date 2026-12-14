@@ -705,7 +705,8 @@
                   qty: 1,
                   address: finalDest,
                   payment: 'Tukar GreenScore',
-                  pointsCost
+                  pointsCost,
+                  clientPoints: userPts
                 })
               });
               const data = await res.json();
@@ -713,8 +714,11 @@
               target.textContent = 'Penukaran Berhasil ✓';
               target.disabled = true;
               target.classList.add('opacity-80');
+              if (currentUser) {
+                currentUser.greenScore = Math.max(0, (currentUser.greenScore || 0) - pointsCost);
+                syncUserProfileInIframe();
+              }
               refreshLiveStats();
-              refreshSession();
               showStatus(`Penukaran "${cardTitle}" berhasil! Poin Anda berkurang ${pointsCost.toLocaleString('id-ID')} Poin.`);
             }
           });

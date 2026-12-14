@@ -137,11 +137,16 @@ module.exports = async function handler(req, res) {
         if (!session) {
           return sendJson(res, 401, { error: 'Silakan masuk terlebih dahulu untuk menukar poin' });
         }
-        const user = db.users.find((u) => u.id === session.id);
-        if (!user || (user.greenScore || 0) < pointsCost) {
+        let user = db.users.find((u) => u.id === session.id);
+        if (!user) {
+          user = { id: session.id, name: session.name, email: session.email, greenScore: Number(body.clientPoints) || 100 };
+          db.users.push(user);
+        }
+        const effectiveScore = Math.max(user.greenScore || 0, Number(body.clientPoints) || 0);
+        if (effectiveScore < pointsCost) {
           return sendJson(res, 400, { error: `Poin Anda tidak mencukupi (butuh ${pointsCost} Poin)` });
         }
-        user.greenScore -= pointsCost;
+        user.greenScore = effectiveScore - pointsCost;
       }
 
       db.activities.unshift(activity);
@@ -188,11 +193,16 @@ module.exports = async function handler(req, res) {
         if (!session) {
           return sendJson(res, 401, { error: 'Silakan masuk terlebih dahulu untuk menukar poin' });
         }
-        const user = db.users.find((u) => u.id === session.id);
-        if (!user || (user.greenScore || 0) < pointsCost) {
+        let user = db.users.find((u) => u.id === session.id);
+        if (!user) {
+          user = { id: session.id, name: session.name, email: session.email, greenScore: Number(body.clientPoints) || 100 };
+          db.users.push(user);
+        }
+        const effectiveScore = Math.max(user.greenScore || 0, Number(body.clientPoints) || 0);
+        if (effectiveScore < pointsCost) {
           return sendJson(res, 400, { error: `Poin Anda tidak mencukupi (butuh ${pointsCost} Poin)` });
         }
-        user.greenScore -= pointsCost;
+        user.greenScore = effectiveScore - pointsCost;
       }
 
       db.activities.unshift(activity);
