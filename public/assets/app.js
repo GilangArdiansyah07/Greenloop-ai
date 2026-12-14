@@ -317,9 +317,9 @@
             <button type="button" id="gl-galeri-tab" style="color:#E0E4DB;background:none;border:none;font-weight:600;cursor:pointer;">Galeri</button>
           </div>
           <div style="width:100%;max-width:320px;display:flex;align-items:center;justify-content:space-between;">
-            <button type="button" id="gl-galeri-btn" aria-label="Galeri" style="width:44px;height:44px;border-radius:12px;background:#1C201B;border:1px solid rgba(255,255,255,0.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;">🖼️</button>
+            <button type="button" id="gl-galeri-btn" aria-label="Galeri" style="width:44px;height:44px;border-radius:12px;background:#1C201B;border:1px solid rgba(255,255,255,0.1);color:#fff;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></button>
             <button type="button" id="gl-shutter-btn" aria-label="Ambil Foto" style="width:62px;height:62px;border-radius:9999px;background:#91D78A;border:4px solid #E0E4DB;box-shadow:0 4px 12px rgba(0,0,0,0.4);"></button>
-            <button type="button" id="gl-flip-btn" aria-label="Balik Kamera" style="width:44px;height:44px;border-radius:12px;background:#1C201B;border:1px solid rgba(255,255,255,0.1);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;">🔄</button>
+            <button type="button" id="gl-flip-btn" aria-label="Balik Kamera" style="width:44px;height:44px;border-radius:12px;background:#1C201B;border:1px solid rgba(255,255,255,0.1);color:#fff;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5l2-2h2l2 2h5a2 2 0 0 1 2 2v4"/><path d="m17 14 3 3-3 3"/><path d="m20 17h-7"/><path d="m15 20-3-3 3-3"/></svg></button>
           </div>
         `;
         doc.body.appendChild(fixedBar);
