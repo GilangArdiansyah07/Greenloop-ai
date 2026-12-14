@@ -340,6 +340,77 @@
         fixedBar.querySelector('#gl-galeri-tab').onclick = () => fileInput.click();
       }
 
+      const showScanResult = (photoDataUrl) => {
+        const existing = doc.getElementById('gl-scan-result-overlay');
+        if (existing) existing.remove();
+        const overlay = doc.createElement('div');
+        overlay.id = 'gl-scan-result-overlay';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:60;background:rgba(16,20,15,0.96);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;';
+        overlay.innerHTML = `
+          <div style="width:100%;max-width:340px;background:#1C201B;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;font-weight:700;color:#91D78A;">Hasil Scan AI</span>
+              <button type="button" id="gl-rescan-x" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+            </div>
+            <img src="${photoDataUrl}" alt="Hasil Scan" style="width:100%;height:180px;object-fit:cover;border-radius:12px;" />
+            <select id="gl-res-type" style="width:100%;padding:8px 10px;border-radius:10px;background:#10140F;color:#fff;border:1px solid rgba(255,255,255,0.2);font-size:13px;">
+              <option value="Plastik PET">Jenis: Plastik PET (+25 pts)</option>
+              <option value="Botol Kaca">Jenis: Botol Kaca (+25 pts)</option>
+              <option value="Kertas / Kardus">Jenis: Kertas / Kardus (+25 pts)</option>
+              <option value="Logam / Kaleng">Jenis: Logam / Kaleng (+25 pts)</option>
+            </select>
+            <p id="gl-res-status" style="font-size:12px;color:#91D78A;margin:0;">Menyimpan poin GreenScore...</p>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="gl-res-sell" style="flex:1;padding:10px;border-radius:10px;background:#00450D;color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;">Jual ke Marketplace</button>
+              <button type="button" id="gl-res-score" style="flex:1;padding:10px;border-radius:10px;background:#91D78A;color:#003909;font-size:12px;font-weight:600;border:none;cursor:pointer;">Lihat GreenScore</button>
+            </div>
+            <button type="button" id="gl-res-again" style="width:100%;padding:8px;border-radius:10px;background:rgba(255,255,255,0.1);color:#fff;font-size:12px;font-weight:600;border:none;cursor:pointer;">Scan Ulang</button>
+          </div>
+        `;
+        doc.body.appendChild(overlay);
+
+        const typeSel = overlay.querySelector('#gl-res-type');
+        const statusP = overlay.querySelector('#gl-res-status');
+        const submitScan = async () => {
+          try {
+            const res = await fetch('/api/scan', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ wasteType: typeSel.value, weightKg: 1 })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              statusP.textContent = `Berhasil! ${typeSel.value} tercatat (+${data.points} GreenScore).`;
+              refreshSession();
+              refreshLiveStats();
+            } else {
+              statusP.textContent = `Terdeteksi: ${typeSel.value} (Masuk untuk simpan GreenScore).`;
+            }
+          } catch {
+            statusP.textContent = `Terdeteksi: ${typeSel.value}`;
+          }
+        };
+        submitScan();
+        typeSel.onchange = submitScan;
+
+        overlay.querySelector('#gl-rescan-x').onclick = () => overlay.remove();
+        overlay.querySelector('#gl-res-again').onclick = () => overlay.remove();
+        overlay.querySelector('#gl-res-score').onclick = () => loadScreen('greenloop_ai_greenscore_apk');
+        overlay.querySelector('#gl-res-sell').onclick = () => {
+          document.getElementById('sell-title').value = `${typeSel.value} (1 kg)`;
+          document.getElementById('sell-weight').value = 1;
+          openSellModal();
+        };
+      };
+
+      fileInput.onchange = () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => showScanResult(ev.target.result);
+        reader.readAsDataURL(file);
+      };
+
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
       const targetImg = doc.querySelector('img');
       if (!targetImg || !targetImg.parentElement) return;
