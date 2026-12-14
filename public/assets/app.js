@@ -1109,8 +1109,7 @@
         </div>
         <div id="wtw-result" class="p-3 rounded-xl bg-[#F2F5EC] text-xs text-[#191D17] space-y-1"></div>
         <div class="flex gap-2">
-          <button type="button" id="wtw-sell-btn" class="flex-1 py-2 px-3 rounded-xl bg-[#00450D] text-white text-xs font-semibold">Jual ke Marketplace</button>
-          <button type="button" id="wtw-claim-btn" class="flex-1 py-2 px-3 rounded-xl bg-[#CAE8C2] text-[#1E361C] text-xs font-semibold">Klaim GreenScore</button>
+          <button type="button" id="wtw-sell-btn" class="w-full py-2 px-3 rounded-xl bg-[#00450D] text-white text-xs font-semibold">Jual ke Marketplace (+GreenScore)</button>
         </div>
         <p id="wtw-status" class="hidden text-xs font-medium text-[#166534]"></p>
       `;
@@ -1141,23 +1140,6 @@
         document.getElementById('sell-title').value = `${typeEl.value} (${kgEl.value} kg)`;
         document.getElementById('sell-weight').value = kgEl.value;
         openSellModal();
-      });
-
-      box.querySelector('#wtw-claim-btn').addEventListener('click', async () => {
-        const res = await fetch('/api/scan', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ wasteType: typeEl.value, weightKg: Number(kgEl.value) || 1 })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          statusEl.textContent = `Berhasil diklaim! +${data.points} GreenScore ditambahkan.`;
-          refreshSession();
-          refreshLiveStats();
-        } else {
-          statusEl.textContent = 'Silakan login terlebih dahulu untuk klaim GreenScore.';
-        }
-        statusEl.classList.remove('hidden');
       });
     } catch {
       // Ignore
