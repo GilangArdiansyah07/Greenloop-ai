@@ -484,12 +484,9 @@
       if (shutterBtn) {
         shutterBtn.addEventListener('click', handleCapture);
       }
-      const fixedBar = doc.getElementById('gl-fixed-scan-bar');
       if (fixedBar) {
-        fixedBar.querySelector('#gl-shutter-btn').addEventListener('click', handleCapture);
-        fixedBar.querySelector('#gl-galeri-btn').addEventListener('click', () => fileInput.click());
-        fixedBar.querySelector('#gl-galeri-tab').addEventListener('click', () => fileInput.click());
-        fixedBar.querySelector('#gl-flip-btn').addEventListener('click', async () => {
+        fixedBar.querySelector('#gl-shutter-btn').onclick = handleCapture;
+        fixedBar.querySelector('#gl-flip-btn').onclick = async () => {
           currentFacing = currentFacing === 'environment' ? 'user' : 'environment';
           try {
             stream.getTracks().forEach((t) => t.stop());
@@ -503,12 +500,6 @@
           }
         });
       }
-
-      const fileInput = doc.createElement('input');
-      fileInput.type = 'file';
-      fileInput.accept = 'image/*';
-      fileInput.className = 'hidden';
-      doc.body.appendChild(fileInput);
 
       fileInput.addEventListener('change', () => {
         const file = fileInput.files?.[0];
