@@ -311,9 +311,12 @@
 
       const container = targetImg.parentElement;
       container.classList.add('relative', 'overflow-hidden');
-      container.style.height = '38vh';
-      container.style.minHeight = '210px';
-      container.style.maxHeight = '38vh';
+      container.style.height = '30vh';
+      container.style.minHeight = '180px';
+      container.style.maxHeight = '30vh';
+      if (doc.body) {
+        doc.body.classList.add('text-xs');
+      }
       const video = doc.createElement('video');
       video.setAttribute('autoplay', '');
       video.setAttribute('playsinline', '');
