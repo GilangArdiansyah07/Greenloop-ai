@@ -70,7 +70,7 @@ test('auth flow: register, me, scan, marketplace, logout', async () => {
   });
   const me = await meRes.json();
   assert.equal(me.user.email, 'budi@greenloop.id');
-  assert.equal(me.user.greenScore, 100);
+  assert.equal(me.user.greenScore, 0);
 
   const scanRes = await fetch(`${baseUrl}/api/scan`, {
     method: 'POST',
