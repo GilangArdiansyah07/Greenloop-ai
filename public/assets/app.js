@@ -1091,25 +1091,58 @@
       const section = doc.createElement('section');
       section.id = 'live-marketplace-section';
       section.className = 'p-4 space-y-3';
-      section.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-wider text-[#00450D]">Listing Terbaru (Live)</h3>`;
-
-      const grid = doc.createElement('div');
-      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
-      items.slice(0, 6).forEach((item) => {
-        const card = doc.createElement('div');
-        card.className = 'p-3 rounded-xl bg-white border border-[#C0C9BB] shadow-sm flex flex-col justify-between gap-2';
-        card.innerHTML = `
-          <div>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#CAE8C2] text-[#1E361C]">${item.category}</span>
-            <h4 class="text-sm font-bold text-[#191D17] mt-1">${item.title}</h4>
-            <p class="text-xs text-[#41493E]">${item.weightKg} kg • Rp ${Number(item.pricePerKg).toLocaleString('id-ID')}/kg</p>
-            <p class="text-[11px] text-[#717A6D]">${item.location} • ${item.seller}</p>
+      section.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#00450D]">Listing Terbaru (Live)</h3>
+          <div id="mkt-filter-bar" class="flex flex-wrap gap-1.5">
+            ${['Semua', 'Plastik', 'Kertas', 'Logam', 'Kaca'].map((c, i) => `
+              <button type="button" data-cat="${c}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${i === 0 ? 'bg-[#00450D] text-white' : 'bg-white border border-[#C0C9BB] text-[#191D17]'}">${c}</button>
+            `).join('')}
           </div>
-          <button type="button" class="w-full py-1.5 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Pesan</button>
-        `;
-        grid.appendChild(card);
+        </div>
+        <div id="mkt-live-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      `;
+
+      const grid = section.querySelector('#mkt-live-grid');
+      const lastPhoto = sessionStorage.getItem('greenloop_last_scan_photo');
+      const renderCards = (cat) => {
+        grid.innerHTML = '';
+        const filtered = cat === 'Semua' ? items : items.filter((it) => (it.category || '').toLowerCase() === cat.toLowerCase());
+        if (!filtered.length) {
+          grid.innerHTML = `<p class="text-xs text-[#41493E] col-span-full py-4 text-center">Belum ada listing untuk kategori ${cat}.</p>`;
+          return;
+        }
+        filtered.slice(0, 6).forEach((item, idx) => {
+          const card = doc.createElement('div');
+          card.className = 'p-3 rounded-xl bg-white border border-[#C0C9BB] shadow-sm flex flex-col justify-between gap-2';
+          const imgHtml = idx === 0 && lastPhoto
+            ? `<img src="${lastPhoto}" alt="${item.title}" class="w-full h-28 object-cover rounded-lg mb-1" />`
+            : '';
+          card.innerHTML = `
+            <div>
+              ${imgHtml}
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#CAE8C2] text-[#1E361C]">${item.category}</span>
+              <h4 class="text-sm font-bold text-[#191D17] mt-1">${item.title}</h4>
+              <p class="text-xs text-[#41493E]">${item.weightKg} kg • Rp ${Number(item.pricePerKg).toLocaleString('id-ID')}/kg</p>
+              <p class="text-[11px] text-[#717A6D]">${item.location} • ${item.seller}</p>
+            </div>
+            <button type="button" class="w-full py-1.5 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Pesan</button>
+          `;
+          grid.appendChild(card);
+        });
+      };
+
+      renderCards('Semua');
+      section.querySelectorAll('#mkt-filter-bar button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          section.querySelectorAll('#mkt-filter-bar button').forEach((b) => {
+            b.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-[#C0C9BB] text-[#191D17]';
+          });
+          btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#00450D] text-white';
+          renderCards(btn.dataset.cat);
+        });
       });
-      section.appendChild(grid);
+
       main.prepend(section);
     } catch {
       // Ignore
