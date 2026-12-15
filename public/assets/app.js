@@ -209,6 +209,7 @@
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
           `;
           document.getElementById('logout-btn').addEventListener('click', async () => {
+            if (currentUser) localStorage.removeItem(`greenloop_score_${currentUser.id}`);
             await fetch('/api/auth/logout', { method: 'POST' });
             refreshSession();
           });
@@ -1351,6 +1352,7 @@
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
           `;
           document.getElementById('logout-btn').addEventListener('click', async () => {
+            if (currentUser) localStorage.removeItem(`greenloop_score_${currentUser.id}`);
             await fetch('/api/auth/logout', { method: 'POST' });
             refreshSession();
           });
