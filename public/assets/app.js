@@ -1044,8 +1044,13 @@
       const displaySub = currentUser ? `${currentUser.email} • GreenLoop Member` : 'Silakan Masuk / Daftar untuk menyimpan progres';
 
       doc.querySelectorAll('h1, h2, h3, p, span, button').forEach((el) => {
-        if (el.children.length > 0) return;
         const txt = el.textContent || '';
+        if ((currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web') && /tas belanja daur ulang/i.test(txt)) {
+          const card = el.closest('div[class*="rounded"][class*="p-"], div[class*="border"]');
+          if (card) card.style.display = 'none';
+          return;
+        }
+        if (el.children.length > 0) return;
         if (/yohana rosilawati/i.test(txt)) {
           el.textContent = displayName;
         } else if (/yohana@teknokrat\.ac\.id/i.test(txt)) {
