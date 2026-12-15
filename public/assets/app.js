@@ -200,6 +200,7 @@
           const ptsPerKg = { Plastik: 25, Kertas: 15, Logam: 40, Kaca: 12 };
           const earned = Math.round(weightKg * (ptsPerKg[category] || 25));
           currentUser.greenScore = (currentUser.greenScore || 0) + earned;
+          localStorage.setItem(`greenloop_score_${currentUser.id}`, String(currentUser.greenScore));
           authStatusArea.innerHTML = `
             <span class="text-xs font-medium hidden sm:inline">${currentUser.name} (${currentUser.greenScore} pts)</span>
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
@@ -716,6 +717,7 @@
               target.classList.add('opacity-80');
               if (currentUser) {
                 currentUser.greenScore = Math.max(0, (currentUser.greenScore || 0) - pointsCost);
+                localStorage.setItem(`greenloop_score_${currentUser.id}`, String(currentUser.greenScore));
                 syncUserProfileInIframe();
               }
               try {
@@ -866,6 +868,12 @@
     try {
       const res = await fetch('/api/auth/me');
       const data = await res.json();
+      if (data.user) {
+        const savedScore = Number(localStorage.getItem(`greenloop_score_${data.user.id}`));
+        if (Number.isFinite(savedScore) && savedScore >= 0) {
+          data.user.greenScore = savedScore;
+        }
+      }
       currentUser = data.user || null;
       syncUserProfileInIframe();
       if (!authStatusArea) return;
@@ -1326,6 +1334,7 @@
           const ptsPerKg = { Plastik: 25, Kertas: 15, Logam: 40, Kaca: 12 };
           const earned = Math.round(weightKg * (ptsPerKg[category] || 25));
           currentUser.greenScore = (currentUser.greenScore || 0) + earned;
+          localStorage.setItem(`greenloop_score_${currentUser.id}`, String(currentUser.greenScore));
           authStatusArea.innerHTML = `
             <span class="text-xs font-medium hidden sm:inline">${currentUser.name} (${currentUser.greenScore} pts)</span>
             <button id="logout-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800 hover:bg-red-200">Keluar</button>
