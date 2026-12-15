@@ -175,8 +175,11 @@
   }
 
   closeSellBtn.addEventListener('click', () => sellModal.classList.add('hidden'));
+  let sellSubmitting = false;
   sellForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sellSubmitting) return;
+    sellSubmitting = true;
     const title = document.getElementById('sell-title').value.trim();
     const category = document.getElementById('sell-category').value;
     const weightKg = Number(document.getElementById('sell-weight').value);
@@ -221,6 +224,8 @@
       sellStatus.textContent = 'Gagal terhubung ke server.';
       sellStatus.className = 'text-xs font-medium text-red-600';
       sellStatus.classList.remove('hidden');
+    } finally {
+      sellSubmitting = false;
     }
   });
 
@@ -1309,8 +1314,11 @@
   }
 
   closeSellBtn.addEventListener('click', () => sellModal.classList.add('hidden'));
+  let sellSubmitting = false;
   sellForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sellSubmitting) return;
+    sellSubmitting = true;
     const title = document.getElementById('sell-title').value.trim();
     const category = document.getElementById('sell-category').value;
     const weightKg = Number(document.getElementById('sell-weight').value);
@@ -1355,6 +1363,8 @@
       sellStatus.textContent = 'Gagal terhubung ke server.';
       sellStatus.className = 'text-xs font-medium text-red-600';
       sellStatus.classList.remove('hidden');
+    } finally {
+      sellSubmitting = false;
     }
   });
 
