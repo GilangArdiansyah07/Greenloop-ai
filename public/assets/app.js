@@ -1057,7 +1057,7 @@
             ? `${currentUser.greenScore.toLocaleString('id-ID')} Poin`
             : currentUser.greenScore.toLocaleString('id-ID');
         } else if ((currentScreen === 'greenloop_ai_greenscore_apk' || currentScreen === 'greenloop_ai_greenscore_web') && /tas belanja daur ulang/i.test(txt)) {
-          const card = el.closest('div.rounded-2xl, div.rounded-xl, div.border');
+          const card = el.closest('div[class*="rounded"][class*="p-"], div[class*="border"]');
           if (card) card.style.display = 'none';
         } else if (!currentUser && /keluar akun/i.test(txt)) {
           el.textContent = 'Masuk / Daftar Akun';
