@@ -95,7 +95,9 @@ module.exports = async function handler(req, res) {
       db.marketplace.unshift(item);
       const sellerUser = db.users.find((u) => u.id === session.id);
       if (sellerUser) {
-        sellerUser.greenScore = (sellerUser.greenScore || 0) + 25;
+        const ptsPerKg = { Plastik: 25, Kertas: 15, Logam: 40, Kaca: 12 };
+        const earned = Math.round(weightKg * (ptsPerKg[category] || 25));
+        sellerUser.greenScore = (sellerUser.greenScore || 0) + earned;
       }
       writeDb(db);
       return sendJson(res, 201, { item });
