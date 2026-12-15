@@ -718,6 +718,16 @@
                 currentUser.greenScore = Math.max(0, (currentUser.greenScore || 0) - pointsCost);
                 syncUserProfileInIframe();
               }
+              try {
+                const localNotifs = JSON.parse(localStorage.getItem('greenloop_local_notifications') || '[]');
+                localNotifs.unshift({
+                  title: 'Penarikan Saldo E-Wallet Berhasil',
+                  message: `Penarikan ${cardTitle} ke ${finalDest} berhasil diproses.`
+                });
+                localStorage.setItem('greenloop_local_notifications', JSON.stringify(localNotifs.slice(0, 10)));
+              } catch {
+                // Ignore
+              }
               refreshLiveStats();
               showStatus(`Penukaran "${cardTitle}" berhasil! Poin Anda berkurang ${pointsCost.toLocaleString('id-ID')} Poin.`);
             }
@@ -1198,7 +1208,13 @@
       if (!doc || !doc.body) return;
       const res = await fetch('/api/notifications');
       const data = await res.json();
-      const items = data.items || [];
+      let localNotifs = [];
+      try {
+        localNotifs = JSON.parse(localStorage.getItem('greenloop_local_notifications') || '[]');
+      } catch {
+        localNotifs = [];
+      }
+      const items = [...localNotifs, ...(data.items || [])];
       if (!items.length) return;
 
       const main = doc.querySelector('main') || doc.body;

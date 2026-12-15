@@ -208,8 +208,11 @@ module.exports = async function handler(req, res) {
       db.activities.unshift(activity);
       db.notifications.unshift({
         id: `notif-${crypto.randomUUID().slice(0, 8)}`,
-        title: 'Pesanan Marketplace Dibuat',
-        message: `${item} (${qty} kg) ke ${address} sedang diproses.`,
+        title: payment === 'Tukar GreenScore' ? 'Penarikan Saldo E-Wallet Berhasil' : 'Pesanan Marketplace Dibuat',
+        message:
+          payment === 'Tukar GreenScore'
+            ? `Penarikan ${item.replace(/^Tukar Poin:\s*/i, '')} ke ${address} berhasil diproses.`
+            : `${item} (${qty} kg) ke ${address} sedang diproses.`,
         read: false,
         createdAt: new Date().toISOString()
       });
