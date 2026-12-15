@@ -121,23 +121,29 @@
       // tetap tampilkan konfirmasi
     }
 
+    const orderId = `ord-${Date.now()}`;
     const totalRp = (qty * 4500).toLocaleString('id-ID');
-    let payDetail = '';
-    if (payment === 'Transfer Bank') {
-      payDetail = 'Transfer ke VA BCA: <b>8801 2345 6789 0123</b>';
-    } else if (payment === 'E-Wallet') {
-      payDetail = 'Scan QRIS GreenLoop / Kode Bayar: <b>GL-QRIS-9042</b>';
-    } else {
-      payDetail = `Tukar <b>${qty * 50} Poin GreenScore</b>`;
-    }
+    const localOrders = JSON.parse(localStorage.getItem('greenloop_local_orders') || '[]');
+    localOrders.unshift({
+      id: orderId,
+      title: `Pesan ${item} (${qty} kg)`,
+      totalRp,
+      address,
+      status: 'Menunggu Pembayaran',
+      createdAt: new Date().toISOString()
+    });
+    localStorage.setItem('greenloop_local_orders', JSON.stringify(localOrders.slice(0, 15)));
+
+    const qrSvg = `<svg width="110" height="110" viewBox="0 0 24 24" class="mx-auto my-2 bg-white p-1.5 rounded-lg border border-green-300" fill="#00450D"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v2h-2v-2z"/></svg>`;
 
     orderSuccess.innerHTML = `
-      <div class="p-3 rounded-xl bg-green-50 border border-green-200 text-green-900 space-y-1.5">
-        <div class="font-semibold">Total Pembayaran: Rp ${totalRp}</div>
-        <div>${payDetail}</div>
-        <div class="flex items-center gap-2 pt-1">
-          <button type="button" id="pay-now-btn" class="px-3 py-1 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Bayar Sekarang</button>
-          <button type="button" id="go-history-btn" class="underline font-semibold text-xs">Lihat Riwayat</button>
+      <div class="p-3 rounded-xl bg-green-50 border border-green-200 text-green-900 space-y-2 text-center">
+        <div class="font-semibold">Scan QRIS untuk Membayar: Rp ${totalRp}</div>
+        ${qrSvg}
+        <div class="text-[11px]">Status: <b id="qris-status-lbl">Menunggu Pembayaran</b></div>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button type="button" id="pay-now-btn" class="px-3 py-1.5 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Bayar Sekarang</button>
+          <button type="button" id="go-history-btn" class="underline font-semibold text-xs">Lihat di Aktivitas</button>
         </div>
       </div>
     `;
@@ -146,6 +152,12 @@
       ev.target.textContent = 'Pembayaran Lunas ✓';
       ev.target.disabled = true;
       ev.target.classList.add('opacity-80');
+      const lbl = document.getElementById('qris-status-lbl');
+      if (lbl) lbl.textContent = 'Lunas ✓';
+      const orders = JSON.parse(localStorage.getItem('greenloop_local_orders') || '[]');
+      const targetOrd = orders.find((o) => o.id === orderId);
+      if (targetOrd) targetOrd.status = 'Lunas ✓';
+      localStorage.setItem('greenloop_local_orders', JSON.stringify(orders));
     });
     document.getElementById('go-history-btn')?.addEventListener('click', () => {
       orderModal.classList.add('hidden');
@@ -1002,23 +1014,29 @@
       // tetap tampilkan konfirmasi
     }
 
+    const orderId = `ord-${Date.now()}`;
     const totalRp = (qty * 4500).toLocaleString('id-ID');
-    let payDetail = '';
-    if (payment === 'Transfer Bank') {
-      payDetail = 'Transfer ke VA BCA: <b>8801 2345 6789 0123</b>';
-    } else if (payment === 'E-Wallet') {
-      payDetail = 'Scan QRIS GreenLoop / Kode Bayar: <b>GL-QRIS-9042</b>';
-    } else {
-      payDetail = `Tukar <b>${qty * 50} Poin GreenScore</b>`;
-    }
+    const localOrders = JSON.parse(localStorage.getItem('greenloop_local_orders') || '[]');
+    localOrders.unshift({
+      id: orderId,
+      title: `Pesan ${item} (${qty} kg)`,
+      totalRp,
+      address,
+      status: 'Menunggu Pembayaran',
+      createdAt: new Date().toISOString()
+    });
+    localStorage.setItem('greenloop_local_orders', JSON.stringify(localOrders.slice(0, 15)));
+
+    const qrSvg = `<svg width="110" height="110" viewBox="0 0 24 24" class="mx-auto my-2 bg-white p-1.5 rounded-lg border border-green-300" fill="#00450D"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm2-2h2v2h-2v-2zm2 2h2v2h-2v-2z"/></svg>`;
 
     orderSuccess.innerHTML = `
-      <div class="p-3 rounded-xl bg-green-50 border border-green-200 text-green-900 space-y-1.5">
-        <div class="font-semibold">Total Pembayaran: Rp ${totalRp}</div>
-        <div>${payDetail}</div>
-        <div class="flex items-center gap-2 pt-1">
-          <button type="button" id="pay-now-btn" class="px-3 py-1 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Bayar Sekarang</button>
-          <button type="button" id="go-history-btn" class="underline font-semibold text-xs">Lihat Riwayat</button>
+      <div class="p-3 rounded-xl bg-green-50 border border-green-200 text-green-900 space-y-2 text-center">
+        <div class="font-semibold">Scan QRIS untuk Membayar: Rp ${totalRp}</div>
+        ${qrSvg}
+        <div class="text-[11px]">Status: <b id="qris-status-lbl">Menunggu Pembayaran</b></div>
+        <div class="flex items-center justify-center gap-2 pt-1">
+          <button type="button" id="pay-now-btn" class="px-3 py-1.5 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Bayar Sekarang</button>
+          <button type="button" id="go-history-btn" class="underline font-semibold text-xs">Lihat di Aktivitas</button>
         </div>
       </div>
     `;
@@ -1027,6 +1045,12 @@
       ev.target.textContent = 'Pembayaran Lunas ✓';
       ev.target.disabled = true;
       ev.target.classList.add('opacity-80');
+      const lbl = document.getElementById('qris-status-lbl');
+      if (lbl) lbl.textContent = 'Lunas ✓';
+      const orders = JSON.parse(localStorage.getItem('greenloop_local_orders') || '[]');
+      const targetOrd = orders.find((o) => o.id === orderId);
+      if (targetOrd) targetOrd.status = 'Lunas ✓';
+      localStorage.setItem('greenloop_local_orders', JSON.stringify(orders));
     });
     document.getElementById('go-history-btn')?.addEventListener('click', () => {
       orderModal.classList.add('hidden');
@@ -1304,6 +1328,37 @@
       const section = doc.createElement('section');
       section.className = 'px-4 pt-3 pb-2 space-y-2';
       section.innerHTML = `<h3 class="text-xs font-bold uppercase tracking-wider text-[#00450D]">Riwayat Pesanan &amp; Scan Terbaru</h3>`;
+
+      const localOrders = JSON.parse(localStorage.getItem('greenloop_local_orders') || '[]');
+      localOrders.slice(0, 5).forEach((ord) => {
+        const isPending = ord.status === 'Menunggu Pembayaran';
+        const card = doc.createElement('div');
+        card.className = 'p-3 rounded-xl bg-white border border-[#C0C9BB] flex items-center justify-between gap-2 shadow-sm';
+        card.innerHTML = `
+          <div>
+            <p class="text-sm font-semibold text-[#191D17]">${ord.title}</p>
+            <p class="text-xs text-[#41493E]">Rp ${ord.totalRp} • <span class="${isPending ? 'text-amber-700 font-semibold' : 'text-[#166534] font-semibold'}">${ord.status}</span></p>
+          </div>
+          ${isPending ? `<button type="button" class="gl-pay-ord-btn px-2.5 py-1 rounded-lg bg-[#00450D] text-white text-xs font-semibold">Bayar QRIS</button>` : `<span class="text-xs font-bold text-[#166534]">✓</span>`}
+        `;
+        const payBtn = card.querySelector('.gl-pay-ord-btn');
+        if (payBtn) {
+          payBtn.addEventListener('click', () => {
+            showActionModal({
+              title: 'Pembayaran QRIS',
+              message: `${ord.title}\nTotal: Rp ${ord.totalRp}\n\nKlik Konfirmasi Pembayaran setelah scan QRIS.`,
+              confirmText: 'Bayar Sekarang',
+              onConfirm: (_, showStatus) => {
+                ord.status = 'Lunas ✓';
+                localStorage.setItem('greenloop_local_orders', JSON.stringify(localOrders));
+                payBtn.replaceWith(Object.assign(doc.createElement('span'), { className: 'text-xs font-bold text-[#166534]', textContent: 'Lunas ✓' }));
+                showStatus('Pembayaran QRIS berhasil! Status pesanan diperbarui menjadi Lunas ✓.');
+              }
+            });
+          });
+        }
+        section.appendChild(card);
+      });
       items.slice(0, 5).forEach((item) => {
         const card = doc.createElement('div');
         card.className = 'p-3 rounded-xl bg-white border border-[#C0C9BB] flex items-center justify-between gap-2 shadow-sm';
