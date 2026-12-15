@@ -28,7 +28,7 @@ module.exports = async function handler(req, res) {
       name,
       email,
       passwordHash: hashPassword(password),
-      greenScore: 100,
+      greenScore: 0,
       level: 'Eco Starter',
       co2SavedKg: 0,
       recycledKg: 0,

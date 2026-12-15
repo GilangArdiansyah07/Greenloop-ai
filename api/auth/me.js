@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
       id: session.id,
       name: session.name || 'Pengguna GreenLoop',
       email: session.email,
-      greenScore: 100,
+      greenScore: 0,
       level: 'Eco Starter',
       co2SavedKg: 0,
       recycledKg: 0
