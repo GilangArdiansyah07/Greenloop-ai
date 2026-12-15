@@ -874,9 +874,12 @@
       const res = await fetch('/api/auth/me');
       const data = await res.json();
       if (data.user) {
-        const savedScore = Number(localStorage.getItem(`greenloop_score_${data.user.id}`));
-        if (Number.isFinite(savedScore) && savedScore >= 0) {
-          data.user.greenScore = savedScore;
+        const rawSaved = localStorage.getItem(`greenloop_score_${data.user.id}`);
+        if (rawSaved !== null) {
+          const savedScore = Number(rawSaved);
+          if (Number.isFinite(savedScore) && savedScore >= 0) {
+            data.user.greenScore = savedScore;
+          }
         }
       }
       currentUser = data.user || null;
